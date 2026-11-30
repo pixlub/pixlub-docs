@@ -51,6 +51,7 @@ Generates a shape filled with a solid color or a gradient
 | --- | --- | --- | --- | --- |
 | `strokeWidth` | `number` | `0` | min 0 px · max 200 px · step 1 | **Thickness**<br />Thickness of the shape outline. |
 | `strokeColor` | `Color`<br />*Solid color* | `"#1c2535"` |  | **Color**<br />Color of the shape outline.<br />*Solid color* : CSS color: `#rrggbb`, `#rrggbbaa`, `rgb()` or `hsl()`. |
+| `strokeDash` | `string` | `"solid"` | `solid` Solid<br />`dashed` Dashed<br />`dotted` Dotted | **Style**<br />Solid, dashed or dotted outline. |
 
 ### Rotation
 
@@ -80,7 +81,12 @@ Generates a shape filled with a solid color or a gradient
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `cornerRadius` | `number` | `0` | min 0 % · max 100 % · step 1 | **Roundness**<br />Corner roundness, as a share of half the shorter side: 100% makes a pill. |
+| `cornerRadius` | `number` | `0` | min 0 % · max 100 % · step 1 | **Roundness**<br />Corner roundness, as a share of half the shorter side: 100% makes a pill.<br />*Applies when `cornerEach` = `false`.* |
+| `cornerEach` | `boolean` | `false` |  | **Each corner**<br />Each corner has its own roundness. |
+| `cornerTL` | `number` |  | min 0 % · max 100 % · step 1 | **Top left**<br />*Applies when `cornerEach` = `true`.* |
+| `cornerTR` | `number` |  | min 0 % · max 100 % · step 1 | **Top right**<br />*Applies when `cornerEach` = `true`.* |
+| `cornerBR` | `number` |  | min 0 % · max 100 % · step 1 | **Bottom right**<br />*Applies when `cornerEach` = `true`.* |
+| `cornerBL` | `number` |  | min 0 % · max 100 % · step 1 | **Bottom left**<br />*Applies when `cornerEach` = `true`.* |
 
 ### Ring
 
@@ -415,6 +421,16 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "type": "string",
       "minLength": 1
     },
+    "strokeDash": {
+      "title": "Style",
+      "default": "solid",
+      "type": "string",
+      "enum": [
+        "solid",
+        "dashed",
+        "dotted"
+      ]
+    },
     "rotation": {
       "title": "Angle",
       "default": 0,
@@ -473,6 +489,39 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
     "cornerRadius": {
       "title": "Roundness",
       "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerEach": {
+      "title": "Each corner",
+      "default": false,
+      "type": "boolean"
+    },
+    "cornerTL": {
+      "title": "Top left",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerTR": {
+      "title": "Top right",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerBR": {
+      "title": "Bottom right",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerBL": {
+      "title": "Bottom left",
       "type": "number",
       "minimum": 0,
       "maximum": 100,

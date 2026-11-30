@@ -51,6 +51,7 @@ Génère une forme remplie d'une couleur unie ou d'un dégradé
 | --- | --- | --- | --- | --- |
 | `strokeWidth` | `number` | `0` | min 0 px · max 200 px · pas de 1 | **Épaisseur**<br />Épaisseur du contour de la forme. |
 | `strokeColor` | `Color`<br />*Couleur unie* | `"#1c2535"` |  | **Couleur**<br />Couleur du contour de la forme.<br />*Couleur unie* : Couleur CSS : `#rrggbb`, `#rrggbbaa`, `rgb()` ou `hsl()`. |
+| `strokeDash` | `string` | `"solid"` | `solid` Plein<br />`dashed` Tirets<br />`dotted` Points | **Style**<br />Contour plein, en tirets ou en points. |
 
 ### Rotation
 
@@ -80,7 +81,12 @@ Génère une forme remplie d'une couleur unie ou d'un dégradé
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `cornerRadius` | `number` | `0` | min 0 % · max 100 % · pas de 1 | **Arrondi**<br />Arrondi des coins, en part de la moitié du plus petit côté : 100 % fait une pilule. |
+| `cornerRadius` | `number` | `0` | min 0 % · max 100 % · pas de 1 | **Arrondi**<br />Arrondi des coins, en part de la moitié du plus petit côté : 100 % fait une pilule.<br />*Pris en compte quand `cornerEach` = `false`.* |
+| `cornerEach` | `boolean` | `false` |  | **Coin par coin**<br />Chaque coin a son propre arrondi. |
+| `cornerTL` | `number` |  | min 0 % · max 100 % · pas de 1 | **Haut gauche**<br />*Pris en compte quand `cornerEach` = `true`.* |
+| `cornerTR` | `number` |  | min 0 % · max 100 % · pas de 1 | **Haut droit**<br />*Pris en compte quand `cornerEach` = `true`.* |
+| `cornerBR` | `number` |  | min 0 % · max 100 % · pas de 1 | **Bas droit**<br />*Pris en compte quand `cornerEach` = `true`.* |
+| `cornerBL` | `number` |  | min 0 % · max 100 % · pas de 1 | **Bas gauche**<br />*Pris en compte quand `cornerEach` = `true`.* |
 
 ### Anneau
 
@@ -415,6 +421,16 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "type": "string",
       "minLength": 1
     },
+    "strokeDash": {
+      "title": "Style",
+      "default": "solid",
+      "type": "string",
+      "enum": [
+        "solid",
+        "dashed",
+        "dotted"
+      ]
+    },
     "rotation": {
       "title": "Angle",
       "default": 0,
@@ -473,6 +489,39 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
     "cornerRadius": {
       "title": "Roundness",
       "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerEach": {
+      "title": "Each corner",
+      "default": false,
+      "type": "boolean"
+    },
+    "cornerTL": {
+      "title": "Top left",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerTR": {
+      "title": "Top right",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerBR": {
+      "title": "Bottom right",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerBL": {
+      "title": "Bottom left",
       "type": "number",
       "minimum": 0,
       "maximum": 100,

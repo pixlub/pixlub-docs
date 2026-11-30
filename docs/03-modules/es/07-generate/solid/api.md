@@ -51,6 +51,7 @@ Genera una forma rellena de un color sólido o de un degradado
 | --- | --- | --- | --- | --- |
 | `strokeWidth` | `number` | `0` | mín. 0 px · máx. 200 px · paso de 1 | **Grosor**<br />Grosor del contorno de la forma. |
 | `strokeColor` | `Color`<br />*Color sólido* | `"#1c2535"` |  | **Color**<br />Color del contorno de la forma.<br />*Color sólido* : Color CSS: `#rrggbb`, `#rrggbbaa`, `rgb()` o `hsl()`. |
+| `strokeDash` | `string` | `"solid"` | `solid` Sólido<br />`dashed` Discontinuo<br />`dotted` Punteado | **Estilo**<br />Contorno sólido, discontinuo o punteado. |
 
 ### Rotación
 
@@ -80,7 +81,12 @@ Genera una forma rellena de un color sólido o de un degradado
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `cornerRadius` | `number` | `0` | mín. 0 % · máx. 100 % · paso de 1 | **Redondeo**<br />Redondeo de las esquinas, como proporción de la mitad del lado más corto: 100 % forma una píldora. |
+| `cornerRadius` | `number` | `0` | mín. 0 % · máx. 100 % · paso de 1 | **Redondeo**<br />Redondeo de las esquinas, como proporción de la mitad del lado más corto: 100 % forma una píldora.<br />*Se aplica cuando `cornerEach` = `false`.* |
+| `cornerEach` | `boolean` | `false` |  | **Esquina por esquina**<br />Cada esquina tiene su propio redondeo. |
+| `cornerTL` | `number` |  | mín. 0 % · máx. 100 % · paso de 1 | **Arriba izquierda**<br />*Se aplica cuando `cornerEach` = `true`.* |
+| `cornerTR` | `number` |  | mín. 0 % · máx. 100 % · paso de 1 | **Arriba derecha**<br />*Se aplica cuando `cornerEach` = `true`.* |
+| `cornerBR` | `number` |  | mín. 0 % · máx. 100 % · paso de 1 | **Abajo derecha**<br />*Se aplica cuando `cornerEach` = `true`.* |
+| `cornerBL` | `number` |  | mín. 0 % · máx. 100 % · paso de 1 | **Abajo izquierda**<br />*Se aplica cuando `cornerEach` = `true`.* |
 
 ### Anillo
 
@@ -415,6 +421,16 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "type": "string",
       "minLength": 1
     },
+    "strokeDash": {
+      "title": "Style",
+      "default": "solid",
+      "type": "string",
+      "enum": [
+        "solid",
+        "dashed",
+        "dotted"
+      ]
+    },
     "rotation": {
       "title": "Angle",
       "default": 0,
@@ -473,6 +489,39 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
     "cornerRadius": {
       "title": "Roundness",
       "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerEach": {
+      "title": "Each corner",
+      "default": false,
+      "type": "boolean"
+    },
+    "cornerTL": {
+      "title": "Top left",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerTR": {
+      "title": "Top right",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerBR": {
+      "title": "Bottom right",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "cornerBL": {
+      "title": "Bottom left",
       "type": "number",
       "minimum": 0,
       "maximum": 100,
