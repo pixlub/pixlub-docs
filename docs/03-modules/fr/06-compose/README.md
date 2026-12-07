@@ -13,4 +13,3 @@
 | [Séparer un batch](./arraySplitBatch/README.md) | Éclate un batch en images individuelles | — |
 | [Masque](./mask/README.md) | Module l'opacité d'une image par la luminance (ou l'alpha) d'un masque | [API](./mask/api.md) |
 | [Gomme](./eraser/README.md) | Efface à la main des parties de l'image, avec une palette de pointes réglables | [API](./eraser/api.md) |
-| [Fusion Modèle 3D](./model3dMerge/README.md) | Rend un modèle 3D et le superpose sur une image : position, rotation, échelle. | — |

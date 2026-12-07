@@ -22,6 +22,7 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | --- | --- | --- |
 | [Exportación](./02-output/output/README.md) | Muestra una vista previa de la imagen resultante y la exporta. | — |
 | [Exportar un lote](./02-output/exportBatch/README.md) | Descarga todas las imágenes de un lote: un archivo comprimido, archivos separados o una animación. | — |
+| [Exportar en 3D](./02-output/export3d/README.md) | Descarga el objeto 3D recibido como archivo 3D (GLB, glTF, FBX, STL, PLY), con su movimiento incluido en GLB y glTF. | — |
 
 ## Transformación
 
@@ -123,7 +124,6 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | [Separar un lote](./06-compose/arraySplitBatch/README.md) | Divide un lote en imágenes individuales | — |
 | [Máscara](./06-compose/mask/README.md) | Modula la opacidad de una imagen mediante la luminancia (o el alfa) de una máscara | [API](./06-compose/mask/api.md) |
 | [Borrador](./06-compose/eraser/README.md) | Borra a mano partes de la imagen, con una paleta de puntas ajustables | [API](./06-compose/eraser/api.md) |
-| [Fusión de modelo 3D](./06-compose/model3dMerge/README.md) | Renderiza un modelo 3D y lo superpone sobre una imagen: posición, rotación, escala. | — |
 
 ## Generación
 
@@ -135,8 +135,6 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | [Paleta](./07-generate/palette/README.md) | Define una paleta de colores para reutilizar en el grafo | — |
 | [Paleta a partir de un degradado](./07-generate/paletteFromGradient/README.md) | Muestrea un degradado en un número fijo de colores | — |
 | [Paleta a partir de una imagen](./07-generate/paletteFromImage/README.md) | Extrae los colores dominantes de una imagen (median cut) | [API](./07-generate/paletteFromImage/api.md) |
-| [Modelo 3D](./07-generate/model3d/README.md) | Importa un modelo 3D (GLB, GLTF, OBJ, FBX, STL): cámara, materiales y animación. Para fusionarlo sobre una imagen, use «Fusión de modelo 3D». | — |
-| [Material](./07-generate/material/README.md) | Compone un material 3D: tipo de render (Estándar, sin iluminación, dibujo animado, matcap, teselación), superficie, una textura por mapa y efectos. El mismo material que en el editor 3D; para enlazar con un material del módulo «Modelo 3D». | — |
 | [Motivo](./07-generate/checker/README.md) | Genera un motivo repetido: tablero de ajedrez, cuadrícula, puntos, rayas, ladrillos, panal | — |
 | [Degradado](./07-generate/gradient/README.md) | Genera un degradado lineal, circular, radial o en rombo | — |
 | [Código QR](./07-generate/qrcode/README.md) | Genera un código QR legible por cualquier lector (enlace, wifi, contacto…), con estilo, con logotipo o fundido en una imagen | [API](./07-generate/qrcode/api.md) |
@@ -213,3 +211,25 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | [Censurar un PDF](./13-document/docRedact/README.md) | Tapa en negro las palabras o los patrones elegidos: el texto desaparece realmente de la página. | — |
 | [Extraer el texto (OCR)](./13-document/docOcrText/README.md) | Lee el texto de un PDF, de un escaneo o de una foto de documento y lo exporta como texto sin formato o como PDF con búsqueda. | — |
 | [Comparar dos PDF](./13-document/docCompare/README.md) | Enumera las líneas añadidas y eliminadas página por página, y señala las páginas cuyo aspecto ha cambiado. | — |
+
+## 3D
+
+| Módulo | Descripción | API |
+| --- | --- | --- |
+| [Modelo 3D](./14-model3d/model3d/README.md) | Importa un modelo 3D (GLB, GLTF, OBJ, FBX, STL): materiales y animación. Su vista se elige con una «Cámara 3D»; se fusiona sobre una imagen con «Fusión de modelo 3D». | — |
+| [Fusión de modelo 3D](./14-model3d/model3dMerge/README.md) | Renderiza un modelo 3D y lo superpone sobre una imagen: posición, rotación, escala. | — |
+| [Forma 3D](./14-model3d/shape3d/README.md) | Crea un objeto 3D básico (cubo, plano, esfera, cilindro, cono, anillo): malla, transformación y un material por cara, ajustado en el sitio o conectado desde un nodo Material. | — |
+| [Deformación 3D](./14-model3d/deform3d/README.md) | Deforma un objeto 3D del grafo: viento de bandera, pliegue, torsión, onda, ruido o afilado. El viento, la onda, el ruido y la torsión se mueven solos en el tiempo, en un bucle sin costura. | — |
+| [Escena 3D](./14-model3d/scene3d/README.md) | La Fusión del 3D: reúne varios objetos 3D del grafo en uno solo. Cada objeto conserva sus materiales y su animación, y recibe en la lista su posición, rotación y escala. | — |
+| [Subdivisión 3D](./14-model3d/subdivide3d/README.md) | Corta las facetas de un objeto 3D del grafo y lo redondea si se sube el suavizado: más detalle para una deformación o un desplazamiento, aristas suavizadas. | — |
+| [Desplazamiento 3D](./14-model3d/displace3d/README.md) | Esculpe un objeto 3D del grafo con una imagen: cada punto de la malla sale o entra según la claridad de la textura en ese lugar. Una textura animada hace moverse el relieve. | — |
+| [Repetición 3D](./14-model3d/repeat3d/README.md) | Copia un objeto 3D del grafo en línea, en círculo o en cuadrícula: una escalera, una corona, un muro de cubos, sin recalcular la malla de cada copia. | — |
+| [Partículas 3D](./14-model3d/particles3d/README.md) | Siembra un objeto 3D del grafo en partículas: forma de emisión (punto, cuadrado, círculo, cubo, esfera o Camino 3D), impulso, gravedad, suelo, rotación, tamaño y color a lo largo de la vida. La animación se repite sin costura. | — |
+| [Camino 3D](./14-model3d/path3d/README.md) | Traza un camino en el espacio: puntos unidos en curva, abiertos o en bucle, o un camino predefinido (círculo, espiral, onda, nudo). Para conectar a las Partículas 3D y que lo sigan. | — |
+| [Cámara 3D](./14-model3d/camera3d/README.md) | Da su vista a un modelo 3D: colocación de la cámara (órbita, vista fija o libre), distancia, focal e iluminación. El modelo sale con esta vista, listo para fusionarse sobre una imagen. | — |
+
+## Materiales
+
+| Módulo | Descripción | API |
+| --- | --- | --- |
+| [Material](./15-material/material/README.md) | Compone un material 3D: tipo de render (Estándar, sin iluminación, dibujo animado, matcap, teselación), superficie, una textura por mapa y efectos. El mismo material que en el editor 3D; para enlazar con un material del módulo «Modelo 3D». | — |

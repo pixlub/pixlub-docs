@@ -13,4 +13,3 @@
 | [Split a batch](./arraySplitBatch/README.md) | Splits a batch into individual images | — |
 | [Mask](./mask/README.md) | Modulates an image's opacity by the luminance (or alpha) of a mask | [API](./mask/api.md) |
 | [Eraser](./eraser/README.md) | Erases parts of the image by hand, with a palette of adjustable tips | [API](./eraser/api.md) |
-| [3D model merge](./model3dMerge/README.md) | Renders a 3D model and overlays it on an image: position, rotation, scale. | — |

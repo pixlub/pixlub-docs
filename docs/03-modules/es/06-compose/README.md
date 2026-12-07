@@ -13,4 +13,3 @@
 | [Separar un lote](./arraySplitBatch/README.md) | Divide un lote en imágenes individuales | — |
 | [Máscara](./mask/README.md) | Modula la opacidad de una imagen mediante la luminancia (o el alfa) de una máscara | [API](./mask/api.md) |
 | [Borrador](./eraser/README.md) | Borra a mano partes de la imagen, con una paleta de puntas ajustables | [API](./eraser/api.md) |
-| [Fusión de modelo 3D](./model3dMerge/README.md) | Renderiza un modelo 3D y lo superpone sobre una imagen: posición, rotación, escala. | — |

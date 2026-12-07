@@ -22,6 +22,7 @@ Modules marked **API** can be called through the [API](../../02-api/en/01-gettin
 | --- | --- | --- |
 | [Export](./02-output/output/README.md) | Previews and exports the resulting image. | — |
 | [Export a batch](./02-output/exportBatch/README.md) | Downloads every image of a batch: an archive, separate files or an animation. | — |
+| [Export as 3D](./02-output/export3d/README.md) | Downloads the received 3D object as a 3D file (GLB, glTF, FBX, STL, PLY), its motion included in GLB and glTF. | — |
 
 ## Transformation
 
@@ -123,7 +124,6 @@ Modules marked **API** can be called through the [API](../../02-api/en/01-gettin
 | [Split a batch](./06-compose/arraySplitBatch/README.md) | Splits a batch into individual images | — |
 | [Mask](./06-compose/mask/README.md) | Modulates an image's opacity by the luminance (or alpha) of a mask | [API](./06-compose/mask/api.md) |
 | [Eraser](./06-compose/eraser/README.md) | Erases parts of the image by hand, with a palette of adjustable tips | [API](./06-compose/eraser/api.md) |
-| [3D model merge](./06-compose/model3dMerge/README.md) | Renders a 3D model and overlays it on an image: position, rotation, scale. | — |
 
 ## Generation
 
@@ -135,8 +135,6 @@ Modules marked **API** can be called through the [API](../../02-api/en/01-gettin
 | [Palette](./07-generate/palette/README.md) | Defines a color palette to reuse in the graph | — |
 | [Palette from gradient](./07-generate/paletteFromGradient/README.md) | Samples a gradient into a fixed number of colors | — |
 | [Palette from image](./07-generate/paletteFromImage/README.md) | Extracts the dominant colors of an image (median cut) | [API](./07-generate/paletteFromImage/api.md) |
-| [3D model](./07-generate/model3d/README.md) | Imports a 3D model (GLB, GLTF, OBJ, FBX, STL): camera, materials and animation. To be merged onto an image with “3D model merge”. | — |
-| [Material](./07-generate/material/README.md) | Builds a 3D material: shading model (Standard, unlit, toon, matcap, tessellation), surface, one texture per map and effects. The same material as in the 3D editor; to be linked to a material of the “3D model” module. | — |
 | [Pattern](./07-generate/checker/README.md) | Generates a repeating pattern: checkerboard, grid, dots, stripes, bricks, honeycomb | — |
 | [Gradient](./07-generate/gradient/README.md) | Generates a linear, circular, radial or diamond gradient | — |
 | [QR code](./07-generate/qrcode/README.md) | Generates a QR code any reader can scan (link, Wi-Fi, contact…), styled, with a logo, or blended into an image | [API](./07-generate/qrcode/api.md) |
@@ -213,3 +211,25 @@ Modules marked **API** can be called through the [API](../../02-api/en/01-gettin
 | [Redact a PDF](./13-document/docRedact/README.md) | Blacks out the chosen words or patterns: the text truly disappears from the page. | — |
 | [Extract text (OCR)](./13-document/docOcrText/README.md) | Reads the text of a PDF, a scan or a document photo, then exports it as plain text or a searchable PDF. | — |
 | [Compare two PDFs](./13-document/docCompare/README.md) | Lists the lines added and removed page by page, and flags the pages whose look has changed. | — |
+
+## 3D
+
+| Module | Description | API |
+| --- | --- | --- |
+| [3D model](./14-model3d/model3d/README.md) | Imports a 3D model (GLB, GLTF, OBJ, FBX, STL): materials and animation. Its view is chosen with a “3D camera”; it is merged onto an image with “3D model merge”. | — |
+| [3D model merge](./14-model3d/model3dMerge/README.md) | Renders a 3D model and overlays it on an image: position, rotation, scale. | — |
+| [3D shape](./14-model3d/shape3d/README.md) | Creates a basic 3D object (cube, plane, sphere, cylinder, cone, torus): mesh, transform, and one material per face, set in place or connected from a Material node. | — |
+| [3D deformation](./14-model3d/deform3d/README.md) | Deforms a 3D object of the graph: flag wind, bend, twist, wave, noise or taper. Wind, wave, noise and twist move on their own over time, in a seamless loop. | — |
+| [3D scene](./14-model3d/scene3d/README.md) | The Merge of 3D: gathers several 3D objects of the graph into one. Each object keeps its materials and animation, and gets its position, rotation and scale in the list. | — |
+| [3D subdivide](./14-model3d/subdivide3d/README.md) | Cuts the facets of a 3D object of the graph, and rounds it when smoothing is raised: more detail for a deformation or a displacement, softened edges. | — |
+| [3D displace](./14-model3d/displace3d/README.md) | Sculpts a 3D object of the graph with an image: each point of the mesh moves out or in according to the brightness of the texture at that place. An animated texture makes the relief move. | — |
+| [3D repeat](./14-model3d/repeat3d/README.md) | Copies a 3D object of the graph along a line, around a circle or over a grid: a staircase, a crown, a wall of cubes, without rebuilding the mesh of each copy. | — |
+| [3D particles](./14-model3d/particles3d/README.md) | Scatters a 3D object of the graph into particles: emission shape (point, square, circle, cube, sphere or 3D path), launch, gravity, ground, rotation, size and color over life. The animation loops seamlessly. | — |
+| [3D path](./14-model3d/path3d/README.md) | Draws a path in space: points joined by a curve, open or looped, or a ready-made path (circle, spiral, wave, knot). To connect to 3D particles so they follow it. | — |
+| [3D camera](./14-model3d/camera3d/README.md) | Gives a 3D model its view: camera positioning (orbit, fixed view or free), distance, focal length and lighting. The model comes out with this view, ready to be merged onto an image. | — |
+
+## Materials
+
+| Module | Description | API |
+| --- | --- | --- |
+| [Material](./15-material/material/README.md) | Builds a 3D material: shading model (Standard, unlit, toon, matcap, tessellation), surface, one texture per map and effects. The same material as in the 3D editor; to be linked to a material of the “3D model” module. | — |

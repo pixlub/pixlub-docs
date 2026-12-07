@@ -22,6 +22,7 @@ Les modules marqués **API** s'appellent par l'[API](../../02-api/fr/01-getting-
 | --- | --- | --- |
 | [Export](./02-output/output/README.md) | Prévisualise et exporte l'image résultat. | — |
 | [Exporter un batch](./02-output/exportBatch/README.md) | Télécharge toutes les images d'un batch : une archive, des fichiers séparés ou une animation. | — |
+| [Exporter en 3D](./02-output/export3d/README.md) | Télécharge l'objet 3D reçu en fichier 3D (GLB, glTF, FBX, STL, PLY), son mouvement compris en GLB et glTF. | — |
 
 ## Transformation
 
@@ -123,7 +124,6 @@ Les modules marqués **API** s'appellent par l'[API](../../02-api/fr/01-getting-
 | [Séparer un batch](./06-compose/arraySplitBatch/README.md) | Éclate un batch en images individuelles | — |
 | [Masque](./06-compose/mask/README.md) | Module l'opacité d'une image par la luminance (ou l'alpha) d'un masque | [API](./06-compose/mask/api.md) |
 | [Gomme](./06-compose/eraser/README.md) | Efface à la main des parties de l'image, avec une palette de pointes réglables | [API](./06-compose/eraser/api.md) |
-| [Fusion Modèle 3D](./06-compose/model3dMerge/README.md) | Rend un modèle 3D et le superpose sur une image : position, rotation, échelle. | — |
 
 ## Génération
 
@@ -135,8 +135,6 @@ Les modules marqués **API** s'appellent par l'[API](../../02-api/fr/01-getting-
 | [Palette](./07-generate/palette/README.md) | Définit une palette de couleurs à réutiliser dans le graphe | — |
 | [Palette depuis dégradé](./07-generate/paletteFromGradient/README.md) | Échantillonne un dégradé en un nombre fixe de couleurs | — |
 | [Palette depuis image](./07-generate/paletteFromImage/README.md) | Extrait les couleurs dominantes d'une image (median cut) | [API](./07-generate/paletteFromImage/api.md) |
-| [Modèle 3D](./07-generate/model3d/README.md) | Importe un modèle 3D (GLB, GLTF, OBJ, FBX, STL) : caméra, matériaux et animation. À fusionner sur une image via « Fusion Modèle 3D ». | — |
-| [Matériau](./07-generate/material/README.md) | Compose un matériau 3D : type de rendu (Standard, sans éclairage, dessin animé, matcap, tessellation), surface, une texture par carte et des effets. Le même matériau que dans l’éditeur 3D ; à relier à un matériau du module « Modèle 3D ». | — |
 | [Motif](./07-generate/checker/README.md) | Génère un motif répété : damier, grille, points, rayures, briques, nid d'abeille | — |
 | [Dégradé](./07-generate/gradient/README.md) | Génère un dégradé linéaire, circulaire, radial ou en losange | — |
 | [QR code](./07-generate/qrcode/README.md) | Génère un QR code lisible par tout lecteur (lien, Wi-Fi, contact…), stylé, avec logo, ou fondu dans une image | [API](./07-generate/qrcode/api.md) |
@@ -213,3 +211,25 @@ Les modules marqués **API** s'appellent par l'[API](../../02-api/fr/01-getting-
 | [Caviarder un PDF](./13-document/docRedact/README.md) | Noircit les mots ou motifs choisis : le texte disparaît vraiment de la page. | — |
 | [Extraire le texte (OCR)](./13-document/docOcrText/README.md) | Lit le texte d’un PDF, d’un scan ou d’une photo de document, puis l’exporte en texte brut ou en PDF consultable. | — |
 | [Comparer deux PDF](./13-document/docCompare/README.md) | Liste les lignes ajoutées et retirées page par page, et signale les pages dont l’aspect a changé. | — |
+
+## 3D
+
+| Module | Description | API |
+| --- | --- | --- |
+| [Modèle 3D](./14-model3d/model3d/README.md) | Importe un modèle 3D (GLB, GLTF, OBJ, FBX, STL) : matériaux et animation. Sa vue se choisit par une « Caméra 3D » ; il se fusionne sur une image via « Fusion Modèle 3D ». | — |
+| [Fusion Modèle 3D](./14-model3d/model3dMerge/README.md) | Rend un modèle 3D et le superpose sur une image : position, rotation, échelle. | — |
+| [Forme 3D](./14-model3d/shape3d/README.md) | Crée un objet 3D de base (cube, plan, sphère, cylindre, cône, anneau) : maillage, transformation, et un matériau par face, réglé sur place ou relié depuis un nœud Matériau. | — |
+| [Déformation 3D](./14-model3d/deform3d/README.md) | Déforme un objet 3D du graphe : vent d'un drapeau, pli, torsion, vague, bruit ou effilage. Le vent, la vague, le bruit et la torsion bougent seuls dans le temps, en boucle sans raccord. | — |
+| [Scène 3D](./14-model3d/scene3d/README.md) | La Fusion de la 3D : réunit plusieurs objets 3D du graphe en un seul. Chaque objet garde ses matériaux et son animation, et reçoit dans la liste sa position, sa rotation et son échelle. | — |
+| [Subdivision 3D](./14-model3d/subdivide3d/README.md) | Recoupe les facettes d'un objet 3D du graphe, et l'arrondit si le lissage est monté : plus de détail pour une déformation ou un déplacement, des arêtes adoucies. | — |
+| [Déplacement 3D](./14-model3d/displace3d/README.md) | Sculpte un objet 3D du graphe par une image : chaque point du maillage sort ou rentre selon la clarté de la texture à cet endroit. Une texture animée fait bouger le relief. | — |
+| [Répétition 3D](./14-model3d/repeat3d/README.md) | Copie un objet 3D du graphe en ligne, en cercle ou en grille : un escalier, une couronne, un mur de cubes, sans recalculer le maillage de chaque copie. | — |
+| [Particules 3D](./14-model3d/particles3d/README.md) | Sème un objet 3D du graphe en particules : forme d'émission (point, carré, cercle, cube, sphère ou Chemin 3D), élan, gravité, sol, rotation, taille et couleur au fil de la vie. L'animation boucle sans raccord. | — |
+| [Chemin 3D](./14-model3d/path3d/README.md) | Trace un chemin dans l'espace : des points reliés en courbe, ouverts ou en boucle, ou un chemin tout fait (cercle, spirale, vague, nœud). À relier aux Particules 3D pour qu'elles le suivent. | — |
+| [Caméra 3D](./14-model3d/camera3d/README.md) | Donne sa vue à un modèle 3D : placement de la caméra (orbite, vue fixe ou libre), distance, focale et éclairage. Le modèle sort avec cette vue, prêt à être fusionné sur une image. | — |
+
+## Matériaux
+
+| Module | Description | API |
+| --- | --- | --- |
+| [Matériau](./15-material/material/README.md) | Compose un matériau 3D : type de rendu (Standard, sans éclairage, dessin animé, matcap, tessellation), surface, une texture par carte et des effets. Le même matériau que dans l’éditeur 3D ; à relier à un matériau du module « Modèle 3D ». | — |
