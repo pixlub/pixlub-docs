@@ -41,6 +41,8 @@ On opening, a window offers three starts:
 | Image | A color image, with transparency. |
 | Channel | A grayscale image: an R, G, B or A channel, a mask. |
 | Number | A value, from the **Values** modules (image size, addition…). |
+| Vector2D | Two numbers together, X and Y: a position, an offset, a size. |
+| Vector3D | Three numbers together, X, Y and Z, for 3D settings. |
 | Color | A plain color. |
 | Palette | A list of colors. |
 | Batch | A set of images processed together. |

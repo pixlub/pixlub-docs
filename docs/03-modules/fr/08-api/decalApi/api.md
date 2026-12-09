@@ -21,8 +21,8 @@ Reconstruit via IA (nos services) le relief 3D de l'objet, puis y drape l'image 
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `anchorX` | `number` | `50` | min 0 % · max 100 % · pas de 0.1 | **X**<br />Position horizontale de l'image sur la surface de l'objet. |
-| `anchorY` | `number` | `50` | min 0 % · max 100 % · pas de 0.1 | **Y**<br />Position verticale de l'image sur la surface de l'objet. |
+| `anchorX` | `number`<br />*Vecteur* | `50` | min 0 % · max 100 % | **Position : X**<br />Place l'image sur l'objet.<br />*Vecteur* : Axe d'un vecteur, avec `anchorY`. |
+| `anchorY` | `number`<br />*Vecteur* | `50` | min 0 % · max 100 % | **Position : Y**<br />*Vecteur* : Axe d'un vecteur, avec `anchorX`. |
 | `size` | `number` | `40` | min 1 % · max 150 % · pas de 0.1 | **Taille**<br />Taille de l'image posée, en pourcentage de la largeur de l'objet. |
 | `rotation` | `number` | `0` | min -180 ° · max 180 ° · pas de 1 | **Rotation**<br />Rotation de l'image posée, en degrés. |
 | `reliefDepth` | `number` | `100` | min 0 % · max 300 % · pas de 1 | **Profondeur du relief**<br />Accentue ou aplatit la forme reconstruite. |
@@ -257,20 +257,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
   "additionalProperties": false,
   "properties": {
     "anchorX": {
-      "title": "X",
+      "title": "Position",
       "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "anchorY": {
-      "title": "Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 50
     },
     "size": {
       "title": "Size",

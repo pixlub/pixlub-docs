@@ -29,8 +29,8 @@ Aligns several images side by side or stacked (banners, comparisons)
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `bgTransparent` | `boolean` | `true` |  | **Transparent** |
-| `bgColor` | `Color`<br />*Solid color* | `"#ffffff"` |  | **Color**<br />*Solid color* : CSS color: `#rrggbb`, `#rrggbbaa`, `rgb()` or `hsl()`. |
+| `bgTransparent` | `boolean` | `true` |  | **Transparent**<br />Leaves the background empty. |
+| `bgColor` | `Color`<br />*Solid color* | `"#ffffff"` |  | **Color**<br />Color behind the images.<br />*Solid color* : CSS color: `#rrggbb`, `#rrggbbaa`, `rgb()` or `hsl()`. |
 
 ## Examples
 

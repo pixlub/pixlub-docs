@@ -47,8 +47,8 @@ Shifts the red and blue channels (lens effect, glitch, impact)
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `centerX` | `number` | `50` | min 0 % · max 100 % · step 0.1 | **X**<br />Horizontal position of the center, in % of the width |
-| `centerY` | `number` | `50` | min 0 % · max 100 % · step 0.1 | **Y**<br />Vertical position of the center, in % of the height |
+| `centerX` | `number`<br />*Vector* | `50` | min 0 % · max 100 % | **Center : X**<br />Center of the effect.<br />*Vector* : Axis of a vector, with `centerY`. |
+| `centerY` | `number`<br />*Vector* | `50` | min 0 % · max 100 % | **Center : Y**<br />*Vector* : Axis of a vector, with `centerX`. |
 
 ### Size
 
@@ -249,20 +249,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "maximum": 180
     },
     "centerX": {
-      "title": "X",
+      "title": "Center",
       "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "centerY": {
-      "title": "Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 50
     },
     "frameMethod": {
       "title": "Method",

@@ -25,8 +25,8 @@ Superpone una o varias imágenes (capas) sobre otra
 | --- | --- | --- | --- | --- |
 | `scale` | `number` | `100` | mín. 1 % · máx. 800 % · paso de 1 | **Escala**<br />Escala de la capa. |
 | `rotation` | `number` | `0` | mín. -180 ° · máx. 180 ° · paso de 1 | **Rotación**<br />Rotación de la capa. |
-| `offsetX` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **X**<br />Desplazamiento horizontal de la capa desde el centro, en % del ancho de la base. |
-| `offsetY` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **Y**<br />Desplazamiento vertical de la capa desde el centro, en % del alto de la base. |
+| `offsetX` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Desplazamiento : X**<br />Desplaza la capa desde el centro, en % de la base.<br />*Vector* : Eje de un vector, con `offsetY`. |
+| `offsetY` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Desplazamiento : Y**<br />*Vector* : Eje de un vector, con `offsetX`. |
 
 ### Capa
 
@@ -219,8 +219,7 @@ Los valores estructurados de los ajustes, detallados como clases: cada miembro c
 | --- | --- | --- |
 | `scale` | `number` | *opcional* · Escala de la capa. De 1 a 800 %. `100` por defecto. |
 | `rotation` | `number` | *opcional* · Rotación de la capa. De -180 a 180 °. `0` por defecto. |
-| `offsetX` | `number` | *opcional* · Desplazamiento horizontal de la capa desde el centro, en % del ancho de la base. De -100 a 100 %. `0` por defecto. |
-| `offsetY` | `number` | *opcional* · Desplazamiento vertical de la capa desde el centro, en % del alto de la base. De -100 a 100 %. `0` por defecto. |
+| `offsetX` | `number` | *opcional* · Desplaza la capa desde el centro, en % de la base. De -100 a 100 %. `0` por defecto. |
 | `opacity` | `number` | *opcional* · Opacidad de la capa. De 0 a 100 %. `100` por defecto. |
 | `blendMode` | `string` | *opcional* · Modo de fusión de la capa. `"normal"` por defecto.<br />`normal` Normal : La capa cubre lo que está debajo.<br />`multiply` Multiplicar : Oscurece: el blanco desaparece.<br />`screen` Trama : Aclara: el negro desaparece.<br />`overlay` Superponer : Refuerza el contraste de lo que está debajo.<br />`darken` Oscurecer : Conserva el más oscuro de los dos.<br />`color-burn` Subexponer color : Oscurece saturando los colores.<br />`lighten` Aclarar : Conserva el más claro de los dos.<br />`color-dodge` Sobreexponer color : Aclara hasta el destello.<br />`soft-light` Luz suave : Contraste suave, como una luz difusa.<br />`hard-light` Luz fuerte : Contraste marcado, como un foco.<br />`difference` Diferencia : Invierte donde la capa es clara.<br />`exclusion` Exclusión : Como Diferencia, pero más suave.<br />`hue` Tono : Toma solo el tono de la capa.<br />`saturation` Saturación : Toma solo la saturación de la capa.<br />`color` Color : Toma el tono y la saturación, conserva la luminosidad.<br />`luminosity` Luminosidad : Toma solo la luminosidad de la capa. |
 
@@ -262,20 +261,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "multipleOf": 1
     },
     "offsetX": {
-      "title": "X",
+      "title": "Offset",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "offsetY": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "opacity": {
       "title": "Opacity",
@@ -338,20 +334,11 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
             "multipleOf": 1
           },
           "offsetX": {
-            "title": "X",
+            "title": "Offset",
             "default": 0,
             "type": "number",
             "minimum": -100,
-            "maximum": 100,
-            "multipleOf": 0.1
-          },
-          "offsetY": {
-            "title": "Y",
-            "default": 0,
-            "type": "number",
-            "minimum": -100,
-            "maximum": 100,
-            "multipleOf": 0.1
+            "maximum": 100
           },
           "opacity": {
             "title": "Opacity",

@@ -24,8 +24,8 @@ Modula la opacidad de una imagen mediante la luminancia (o el alfa) de una másc
 | `source` | `string` | `"luminance"` | `luminance` Luminancia : Usar la luminancia de la máscara.<br />`alpha` Alfa : Usar el alfa de la máscara. | **Canal de la máscara**<br />Canal de la máscara usado para modular la opacidad de la imagen. |
 | `fit` | `string` | `"native"` | `native` Nativo (tamaño real)<br />`contain` Contener (proporción conservada) : Ajusta la máscara para que quepa en la imagen.<br />`cover` Cubrir (proporción conservada) : Ajusta la máscara para que cubra toda la imagen.<br />`stretch` Estirar (deforma) : Estira la máscara para llenar el espacio disponible. | **Ajuste**<br />Ajuste de la máscara sobre la imagen. |
 | `anchor` | `string`<br />*Anclaje* | `"center"` | [cuadrícula de abajo](#anchor-anchor) | **Posición**<br />Posición de la máscara sobre la imagen.<br />*Anclaje* : Punto de una cuadrícula de 3 × 3, desde la esquina superior izquierda hasta la esquina inferior derecha. |
-| `offsetX` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **X**<br />Desplazamiento horizontal de la máscara, en % del ancho de la imagen. |
-| `offsetY` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **Y**<br />Desplazamiento vertical de la máscara, en % del alto de la imagen. |
+| `offsetX` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Desplazamiento : X**<br />Desplaza la máscara.<br />*Vector* : Eje de un vector, con `offsetY`. |
+| `offsetY` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Desplazamiento : Y**<br />*Vector* : Eje de un vector, con `offsetX`. |
 | `invert` | `boolean` | `false` |  | **Invertir la máscara**<br />Invertir la máscara. |
 
 <a name="anchor-anchor"></a>
@@ -219,20 +219,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       ]
     },
     "offsetX": {
-      "title": "X",
+      "title": "Offset",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "offsetY": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "invert": {
       "title": "Invert the mask",

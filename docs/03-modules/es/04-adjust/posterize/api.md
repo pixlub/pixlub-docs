@@ -21,7 +21,7 @@ Reduce el número de niveles por canal (tonos planos estilizados, cel shading)
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
 | `levels` | `number` | `4` | mín. 2 · máx. 256 · paso de 1 | **Niveles**<br />Número de escalones conservados por canal. 2 solo deja el negro y el valor máximo; 256 deja la imagen intacta. |
-| `applyToAlpha` | `boolean` | `false` |  | **Aplicar a la transparencia** |
+| `applyToAlpha` | `boolean` | `false` |  | **Aplicar a la transparencia**<br />Trata también la transparencia. |
 
 ### Fusión
 

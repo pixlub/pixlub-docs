@@ -20,8 +20,8 @@ Skews the image (horizontal and vertical shear)
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `skewX` | `number` | `0` | min -80 ° · max 80 ° · step 1 | **Horizontal**<br />Horizontal skew angle |
-| `skewY` | `number` | `0` | min -80 ° · max 80 ° · step 1 | **Vertical**<br />Vertical skew angle |
+| `skewX` | `number`<br />*Vector* | `0` | min -80 ° · max 80 ° | **Tilt : X**<br />Tilts the image on each axis.<br />*Vector* : Axis of a vector, with `skewY`. |
+| `skewY` | `number`<br />*Vector* | `0` | min -80 ° · max 80 ° | **Tilt : Y**<br />*Vector* : Axis of a vector, with `skewX`. |
 
 ### Size
 
@@ -175,20 +175,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
   "additionalProperties": false,
   "properties": {
     "skewX": {
-      "title": "Horizontal",
+      "title": "Tilt",
       "default": 0,
       "type": "number",
       "minimum": -80,
-      "maximum": 80,
-      "multipleOf": 1
+      "maximum": 80
     },
     "skewY": {
-      "title": "Vertical",
-      "default": 0,
       "type": "number",
       "minimum": -80,
       "maximum": 80,
-      "multipleOf": 1
+      "default": 0
     },
     "frameMethod": {
       "title": "Method",

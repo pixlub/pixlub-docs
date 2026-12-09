@@ -25,8 +25,8 @@ Overlays one or more images (layers) on another
 | --- | --- | --- | --- | --- |
 | `scale` | `number` | `100` | min 1 % · max 800 % · step 1 | **Scale**<br />Scale of the layer. |
 | `rotation` | `number` | `0` | min -180 ° · max 180 ° · step 1 | **Rotation**<br />Rotation of the layer. |
-| `offsetX` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **X**<br />Horizontal offset of the layer from the center, in % of the base width. |
-| `offsetY` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **Y**<br />Vertical offset of the layer from the center, in % of the base height. |
+| `offsetX` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Offset : X**<br />Shifts the layer from the center, in % of the base.<br />*Vector* : Axis of a vector, with `offsetY`. |
+| `offsetY` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Offset : Y**<br />*Vector* : Axis of a vector, with `offsetX`. |
 
 ### Layer
 
@@ -219,8 +219,7 @@ The structured values of the settings, detailed like classes: each member with i
 | --- | --- | --- |
 | `scale` | `number` | *optional* · Scale of the layer. From 1 to 800 %. `100` by default. |
 | `rotation` | `number` | *optional* · Rotation of the layer. From -180 to 180 °. `0` by default. |
-| `offsetX` | `number` | *optional* · Horizontal offset of the layer from the center, in % of the base width. From -100 to 100 %. `0` by default. |
-| `offsetY` | `number` | *optional* · Vertical offset of the layer from the center, in % of the base height. From -100 to 100 %. `0` by default. |
+| `offsetX` | `number` | *optional* · Shifts the layer from the center, in % of the base. From -100 to 100 %. `0` by default. |
 | `opacity` | `number` | *optional* · Opacity of the layer. From 0 to 100 %. `100` by default. |
 | `blendMode` | `string` | *optional* · Blend mode of the layer. `"normal"` by default.<br />`normal` Normal : The layer simply covers what is below.<br />`multiply` Multiply : Darkens: white disappears.<br />`screen` Screen : Lightens: black disappears.<br />`overlay` Overlay : Boosts the contrast below.<br />`darken` Darken : Keeps the darker of the two.<br />`color-burn` Color burn : Darkens and deepens colors.<br />`lighten` Lighten : Keeps the lighter of the two.<br />`color-dodge` Color dodge : Brightens up to a glow.<br />`soft-light` Soft light : Gentle contrast, like diffused light.<br />`hard-light` Hard light : Strong contrast, like a spotlight.<br />`difference` Difference : Inverts where the layer is bright.<br />`exclusion` Exclusion : Like Difference, but softer.<br />`hue` Hue : Takes only the layer's hue.<br />`saturation` Saturation : Takes only the layer's saturation.<br />`color` Color : Takes hue and saturation, keeps the lightness.<br />`luminosity` Luminosity : Takes only the layer's lightness. |
 
@@ -262,20 +261,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "multipleOf": 1
     },
     "offsetX": {
-      "title": "X",
+      "title": "Offset",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "offsetY": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "opacity": {
       "title": "Opacity",
@@ -338,20 +334,11 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
             "multipleOf": 1
           },
           "offsetX": {
-            "title": "X",
+            "title": "Offset",
             "default": 0,
             "type": "number",
             "minimum": -100,
-            "maximum": 100,
-            "multipleOf": 0.1
-          },
-          "offsetY": {
-            "title": "Y",
-            "default": 0,
-            "type": "number",
-            "minimum": -100,
-            "maximum": 100,
-            "multipleOf": 0.1
+            "maximum": 100
           },
           "opacity": {
             "title": "Opacity",

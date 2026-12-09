@@ -20,8 +20,8 @@ Offsets the image with wrapping : check and build tileable textures
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `offsetX` | `number` | `50` | min 0 % · max 100 % | **Offset X**<br />Horizontal offset of the image |
-| `offsetY` | `number` | `50` | min 0 % · max 100 % | **Offset Y**<br />Vertical offset of the image |
+| `offsetX` | `number`<br />*Vector* | `50` | min 0 % · max 100 % | **Offset : X**<br />Shifts the repeated image.<br />*Vector* : Axis of a vector, with `offsetY`. |
+| `offsetY` | `number`<br />*Vector* | `50` | min 0 % · max 100 % | **Offset : Y**<br />*Vector* : Axis of a vector, with `offsetX`. |
 
 ### Size
 
@@ -175,18 +175,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
   "additionalProperties": false,
   "properties": {
     "offsetX": {
-      "title": "Offset X",
+      "title": "Offset",
       "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100
     },
     "offsetY": {
-      "title": "Offset Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100
+      "maximum": 100,
+      "default": 50
     },
     "frameMethod": {
       "title": "Method",

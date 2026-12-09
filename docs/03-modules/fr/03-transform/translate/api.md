@@ -20,8 +20,8 @@ Déplace la texture en X et Y, en % de l'image
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **X**<br />Décalage horizontal de la texture, en % de la largeur |
-| `y` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **Y**<br />Décalage vertical de la texture, en % de la hauteur |
+| `x` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : X**<br />Fait glisser la texture.<br />*Vecteur* : Axe d'un vecteur, avec `y`. |
+| `y` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : Y**<br />*Vecteur* : Axe d'un vecteur, avec `x`. |
 
 ### Taille
 
@@ -175,20 +175,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Offset",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "frameMethod": {
       "title": "Method",

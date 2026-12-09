@@ -28,7 +28,7 @@ Modifie les dimensions de l'image
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `algorithm` | `string` | `"bilinear"` | `bilinear` Bilinéaire<br />`nearest` Plus proche voisin<br />`bicubic` Bicubique | **Algorithme** |
+| `algorithm` | `string` | `"bilinear"` | `bilinear` Bilinéaire<br />`nearest` Plus proche voisin<br />`bicubic` Bicubique | **Algorithme**<br />Façon de recalculer les pixels. |
 
 ### Taille
 

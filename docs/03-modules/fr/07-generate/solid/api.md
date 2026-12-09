@@ -23,58 +23,6 @@ Génère une forme remplie d'une couleur unie ou d'un dégradé
 | --- | --- | --- | --- | --- |
 | `shape` | `string` | `"rectangle"` | `rectangle` Rectangle<br />`circle` Cercle<br />`ellipse` Ellipse<br />`ring` Anneau<br />`triangle` Triangle<br />`diamond` Losange<br />`polygon` Polygone<br />`star` Étoile | **Forme**<br />Forme à générer. |
 
-### Couleur
-
-| Réglage | Type | Par défaut | Valeurs permises | Description |
-| --- | --- | --- | --- | --- |
-| `color` | [`Color | ColorGradient`](#type-colorgradient)<br />*Couleur ou dégradé* | `"#4c9caf"` |  | **Couleur**<br />Couleur unie ou dégradé de la forme.<br />*Couleur ou dégradé* : Une couleur CSS (`"#ff8800"`) pour un aplat, ou un objet `ColorGradient` pour un dégradé.<br />Structure de Color \| ColorGradient et exemple : [`ColorGradient`](#type-colorgradient), [`GradientStop`](#type-gradientstop) |
-| `innerFill` | `number` | `100` | min 0 % · max 100 % · pas de 1 | **Remplissage intérieur**<br />Contour atténué de la forme depuis le centre. |
-
-### Arrière-plan
-
-| Réglage | Type | Par défaut | Valeurs permises | Description |
-| --- | --- | --- | --- | --- |
-| `backgroundOpacity` | `number` | `100` | min 0 % · max 100 % · pas de 1 | **Opacité**<br />Opacité de l'image connectée à l'entrée Arrière-plan, peinte sous la forme. |
-
-### Média dans la forme
-
-| Réglage | Type | Par défaut | Valeurs permises | Description |
-| --- | --- | --- | --- | --- |
-| `fillFit` | `string` | `"cover"` | `cover` Remplir : Le média couvre toute la forme, quitte à être rogné.<br />`contain` Entier : Le média tient entier dans la forme ; sa couleur reste autour. | **Ajustement**<br />Comment le média relié à l'entrée Média se cale dans la forme. |
-| `fillScale` | `number` | `100` | min 10 % · max 1000 % · pas de 0.1 | **Échelle**<br />Échelle du média une fois ajusté ; 100 % = ajusté. |
-| `fillX` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **Décalage X**<br />Décalage horizontal du média, en part de la demi-largeur de la forme. |
-| `fillY` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **Décalage Y**<br />Décalage vertical du média, en part de la demi-hauteur de la forme. |
-
-### Contour
-
-| Réglage | Type | Par défaut | Valeurs permises | Description |
-| --- | --- | --- | --- | --- |
-| `strokeWidth` | `number` | `0` | min 0 px · max 200 px · pas de 1 | **Épaisseur**<br />Épaisseur du contour de la forme. |
-| `strokeColor` | `Color`<br />*Couleur unie* | `"#1c2535"` |  | **Couleur**<br />Couleur du contour de la forme.<br />*Couleur unie* : Couleur CSS : `#rrggbb`, `#rrggbbaa`, `rgb()` ou `hsl()`. |
-| `strokeDash` | `string` | `"solid"` | `solid` Plein<br />`dashed` Tirets<br />`dotted` Points | **Style**<br />Contour plein, en tirets ou en points. |
-
-### Rotation
-
-| Réglage | Type | Par défaut | Valeurs permises | Description |
-| --- | --- | --- | --- | --- |
-| `rotation` | `number` | `0` | min -180 ° · max 180 ° | **Angle**<br />Angle de rotation de la forme. |
-
-### Dimensions
-
-| Réglage | Type | Par défaut | Valeurs permises | Description |
-| --- | --- | --- | --- | --- |
-| `width` | `number` | `512` | min 1 px · max 8000 px · pas de 1 | **Largeur**<br />Largeur de la zone. Ignorée quand une image est connectée à l'entrée Arrière-plan : la zone prend alors les dimensions de celle-ci. |
-| `height` | `number` | `512` | min 1 px · max 8000 px · pas de 1 | **Hauteur**<br />Hauteur de la zone. Ignorée quand une image est connectée à l'entrée Arrière-plan : la zone prend alors les dimensions de celle-ci. |
-| `scale` | `number` | `100` | min 1 % · max 400 % · pas de 1 | **Échelle**<br />Échelle de la forme par rapport à la largeur de la zone. |
-| `relativeWidth` | `number` | `100` | min 1 % · max 100 % · pas de 1 | **Largeur relative**<br />Largeur de la forme par rapport à la largeur de la zone. |
-
-### Position
-
-| Réglage | Type | Par défaut | Valeurs permises | Description |
-| --- | --- | --- | --- | --- |
-| `offsetX` | `number` | `0` | min -100 % · max 100 % · pas de 1 | **Décalage X**<br />Décalage horizontal de la forme depuis le centre. |
-| `offsetY` | `number` | `0` | min -100 % · max 100 % · pas de 1 | **Décalage Y**<br />Décalage vertical de la forme depuis le centre. |
-
 ### Coins
 
 > Ces réglages ne comptent que quand `shape` = `rectangle` (Rectangle).
@@ -83,10 +31,10 @@ Génère une forme remplie d'une couleur unie ou d'un dégradé
 | --- | --- | --- | --- | --- |
 | `cornerRadius` | `number` | `0` | min 0 % · max 100 % · pas de 1 | **Arrondi**<br />Arrondi des coins, en part de la moitié du plus petit côté : 100 % fait une pilule.<br />*Pris en compte quand `cornerEach` = `false`.* |
 | `cornerEach` | `boolean` | `false` |  | **Coin par coin**<br />Chaque coin a son propre arrondi. |
-| `cornerTL` | `number` |  | min 0 % · max 100 % · pas de 1 | **Haut gauche**<br />*Pris en compte quand `cornerEach` = `true`.* |
-| `cornerTR` | `number` |  | min 0 % · max 100 % · pas de 1 | **Haut droit**<br />*Pris en compte quand `cornerEach` = `true`.* |
-| `cornerBR` | `number` |  | min 0 % · max 100 % · pas de 1 | **Bas droit**<br />*Pris en compte quand `cornerEach` = `true`.* |
-| `cornerBL` | `number` |  | min 0 % · max 100 % · pas de 1 | **Bas gauche**<br />*Pris en compte quand `cornerEach` = `true`.* |
+| `cornerTL` | `number` |  | min 0 % · max 100 % · pas de 1 | **Haut gauche**<br />Arrondi du coin haut gauche.<br />*Pris en compte quand `cornerEach` = `true`.* |
+| `cornerTR` | `number` |  | min 0 % · max 100 % · pas de 1 | **Haut droit**<br />Arrondi du coin haut droit.<br />*Pris en compte quand `cornerEach` = `true`.* |
+| `cornerBR` | `number` |  | min 0 % · max 100 % · pas de 1 | **Bas droit**<br />Arrondi du coin bas droit.<br />*Pris en compte quand `cornerEach` = `true`.* |
+| `cornerBL` | `number` |  | min 0 % · max 100 % · pas de 1 | **Bas gauche**<br />Arrondi du coin bas gauche.<br />*Pris en compte quand `cornerEach` = `true`.* |
 
 ### Anneau
 
@@ -113,6 +61,58 @@ Génère une forme remplie d'une couleur unie ou d'un dégradé
 | `starPoints` | `number` | `5` | min 3 · max 12 · pas de 1 | **Branches**<br />Nombre de branches de l'étoile. |
 | `innerRatio` | `number` | `50` | min 5 % · max 95 % · pas de 1 | **Creux**<br />Profondeur du creux de l'étoile, en part du rayon extérieur. |
 
+### Dimensions
+
+| Réglage | Type | Par défaut | Valeurs permises | Description |
+| --- | --- | --- | --- | --- |
+| `width` | `number`<br />*Vecteur* | `512` | min 1 px · max 8000 px | **Taille : L**<br />Taille de la zone ; celle de l'Arrière-plan s'il est branché.<br />*Vecteur* : Axe d'un vecteur, avec `height`. |
+| `height` | `number`<br />*Vecteur* | `512` | min 1 px · max 8000 px | **Taille : H**<br />*Vecteur* : Axe d'un vecteur, avec `width`. |
+| `scale` | `number` | `100` | min 1 % · max 400 % · pas de 1 | **Échelle**<br />Échelle de la forme par rapport à la largeur de la zone. |
+| `relativeWidth` | `number` | `100` | min 1 % · max 100 % · pas de 1 | **Largeur relative**<br />Largeur de la forme par rapport à la largeur de la zone. |
+
+### Position
+
+| Réglage | Type | Par défaut | Valeurs permises | Description |
+| --- | --- | --- | --- | --- |
+| `offsetX` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : X**<br />Décale la forme depuis le centre.<br />*Vecteur* : Axe d'un vecteur, avec `offsetY`. |
+| `offsetY` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : Y**<br />*Vecteur* : Axe d'un vecteur, avec `offsetX`. |
+
+### Rotation
+
+| Réglage | Type | Par défaut | Valeurs permises | Description |
+| --- | --- | --- | --- | --- |
+| `rotation` | `number` | `0` | min -180 ° · max 180 ° | **Angle**<br />Angle de rotation de la forme. |
+
+### Couleur
+
+| Réglage | Type | Par défaut | Valeurs permises | Description |
+| --- | --- | --- | --- | --- |
+| `color` | [`Color | ColorGradient`](#type-colorgradient)<br />*Couleur ou dégradé* | `"#4c9caf"` |  | **Couleur**<br />Couleur unie ou dégradé de la forme.<br />*Couleur ou dégradé* : Une couleur CSS (`"#ff8800"`) pour un aplat, ou un objet `ColorGradient` pour un dégradé.<br />Structure de Color \| ColorGradient et exemple : [`ColorGradient`](#type-colorgradient), [`GradientStop`](#type-gradientstop) |
+| `innerFill` | `number` | `100` | min 0 % · max 100 % · pas de 1 | **Remplissage intérieur**<br />Contour atténué de la forme depuis le centre. |
+
+### Contour
+
+| Réglage | Type | Par défaut | Valeurs permises | Description |
+| --- | --- | --- | --- | --- |
+| `strokeWidth` | `number` | `0` | min 0 px · max 200 px · pas de 1 | **Épaisseur**<br />Épaisseur du contour de la forme. |
+| `strokeColor` | `Color`<br />*Couleur unie* | `"#1c2535"` |  | **Couleur**<br />Couleur du contour de la forme.<br />*Couleur unie* : Couleur CSS : `#rrggbb`, `#rrggbbaa`, `rgb()` ou `hsl()`. |
+| `strokeDash` | `string` | `"solid"` | `solid` Plein<br />`dashed` Tirets<br />`dotted` Points | **Style**<br />Contour plein, en tirets ou en points. |
+
+### Arrière-plan
+
+| Réglage | Type | Par défaut | Valeurs permises | Description |
+| --- | --- | --- | --- | --- |
+| `backgroundOpacity` | `number` | `100` | min 0 % · max 100 % · pas de 1 | **Opacité**<br />Opacité de l'image connectée à l'entrée Arrière-plan, peinte sous la forme. |
+
+### Média dans la forme
+
+| Réglage | Type | Par défaut | Valeurs permises | Description |
+| --- | --- | --- | --- | --- |
+| `fillFit` | `string` | `"cover"` | `cover` Remplir : Le média couvre toute la forme, quitte à être rogné.<br />`contain` Entier : Le média tient entier dans la forme ; sa couleur reste autour. | **Ajustement**<br />Comment le média relié à l'entrée Média se cale dans la forme. |
+| `fillScale` | `number` | `100` | min 10 % · max 1000 % · pas de 0.1 | **Échelle**<br />Échelle du média une fois ajusté ; 100 % = ajusté. |
+| `fillX` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : X**<br />Décale le média dans la forme.<br />*Vecteur* : Axe d'un vecteur, avec `fillY`. |
+| `fillY` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : Y**<br />*Vecteur* : Axe d'un vecteur, avec `fillX`. |
+
 ## Exemples
 
 ### cURL
@@ -121,7 +121,7 @@ Génère une forme remplie d'une couleur unie ou d'un dégradé
 curl -X POST https://api.pixlub.com/v1/modules/solid \
   -H "X-API-Key: $PIXLUB_API_KEY" \
   -F background=@background.png \
-  -F 'params={"shape":"rectangle","color":"#4c9caf","innerFill":100}'
+  -F 'params={"shape":"rectangle","cornerRadius":0,"cornerEach":false}'
 ```
 
 ### JavaScript
@@ -131,7 +131,7 @@ import { openAsBlob } from 'node:fs'
 
 const form = new FormData()
 form.append('background', await openAsBlob('background.png'), 'background.png')
-form.append('params', JSON.stringify({"shape":"rectangle","color":"#4c9caf","innerFill":100}))
+form.append('params', JSON.stringify({"shape":"rectangle","cornerRadius":0,"cornerEach":false}))
 
 const res = await fetch('https://api.pixlub.com/v1/modules/solid', {
   method: 'POST',
@@ -152,7 +152,7 @@ res = requests.post(
     "https://api.pixlub.com/v1/modules/solid",
     headers={"X-API-Key": os.environ["PIXLUB_API_KEY"]},
     files=[("background", open("background.png", "rb"))],
-    data={"params": json.dumps({"shape": "rectangle", "color": "#4c9caf", "innerFill": 100})},
+    data={"params": json.dumps({"shape": "rectangle", "cornerRadius": 0, "cornerEach": False})},
 )
 res.raise_for_status()
 result = res.json()
@@ -166,7 +166,7 @@ print(output["url"])
 import pixlub
 
 client = pixlub.Client()  # PIXLUB_API_KEY, PIXLUB_BASE_URL
-result = client.tools.run("solid", inputs={"background": "background.png"}, params={"shape": "rectangle", "color": "#4c9caf", "innerFill": 100})
+result = client.tools.run("solid", inputs={"background": "background.png"}, params={"shape": "rectangle", "cornerRadius": 0, "cornerEach": False})
 result.save(f"solid{result.extension}")
 print(result.cost, result.credits_balance)
 ```
@@ -182,7 +182,7 @@ result, err := client.Tools.Run(ctx, "solid", pixlub.RunRequest{
     Inputs: map[string]pixlub.Source{
         "background": pixlub.FromPath("background.png"),
     },
-    Params: map[string]any{"shape": "rectangle", "color": "#4c9caf", "innerFill": 100},
+    Params: map[string]any{"shape": "rectangle", "cornerRadius": 0, "cornerEach": false},
 })
 if err != nil {
     log.Fatal(err)
@@ -308,184 +308,6 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
         "star"
       ]
     },
-    "color": {
-      "title": "Color",
-      "default": "#4c9caf",
-      "anyOf": [
-        {
-          "type": "string",
-          "minLength": 1
-        },
-        {
-          "type": "object",
-          "required": [
-            "stops"
-          ],
-          "properties": {
-            "stops": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "required": [
-                  "color",
-                  "at"
-                ],
-                "properties": {
-                  "color": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "at": {
-                    "type": "number",
-                    "minimum": 0,
-                    "maximum": 100
-                  }
-                }
-              },
-              "minItems": 2
-            },
-            "type": {
-              "type": "string",
-              "enum": [
-                "linear",
-                "radial"
-              ]
-            },
-            "angle": {
-              "type": "number"
-            }
-          }
-        }
-      ]
-    },
-    "innerFill": {
-      "title": "Inner filling",
-      "default": 100,
-      "type": "number",
-      "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 1
-    },
-    "backgroundOpacity": {
-      "title": "Opacity",
-      "default": 100,
-      "type": "number",
-      "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 1
-    },
-    "fillFit": {
-      "title": "Fit",
-      "default": "cover",
-      "type": "string",
-      "enum": [
-        "cover",
-        "contain"
-      ]
-    },
-    "fillScale": {
-      "title": "Scale",
-      "default": 100,
-      "type": "number",
-      "minimum": 10,
-      "maximum": 1000,
-      "multipleOf": 0.1
-    },
-    "fillX": {
-      "title": "Offset X",
-      "default": 0,
-      "type": "number",
-      "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
-    },
-    "fillY": {
-      "title": "Offset Y",
-      "default": 0,
-      "type": "number",
-      "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
-    },
-    "strokeWidth": {
-      "title": "Thickness",
-      "default": 0,
-      "type": "number",
-      "minimum": 0,
-      "maximum": 200,
-      "multipleOf": 1
-    },
-    "strokeColor": {
-      "title": "Color",
-      "default": "#1c2535",
-      "type": "string",
-      "minLength": 1
-    },
-    "strokeDash": {
-      "title": "Style",
-      "default": "solid",
-      "type": "string",
-      "enum": [
-        "solid",
-        "dashed",
-        "dotted"
-      ]
-    },
-    "rotation": {
-      "title": "Angle",
-      "default": 0,
-      "type": "number",
-      "minimum": -180,
-      "maximum": 180
-    },
-    "width": {
-      "title": "Width",
-      "default": 512,
-      "type": "number",
-      "minimum": 1,
-      "maximum": 8000,
-      "multipleOf": 1
-    },
-    "height": {
-      "title": "Height",
-      "default": 512,
-      "type": "number",
-      "minimum": 1,
-      "maximum": 8000,
-      "multipleOf": 1
-    },
-    "scale": {
-      "title": "Scale",
-      "default": 100,
-      "type": "number",
-      "minimum": 1,
-      "maximum": 400,
-      "multipleOf": 1
-    },
-    "relativeWidth": {
-      "title": "Relative width",
-      "default": 100,
-      "type": "number",
-      "minimum": 1,
-      "maximum": 100,
-      "multipleOf": 1
-    },
-    "offsetX": {
-      "title": "Offset X",
-      "default": 0,
-      "type": "number",
-      "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 1
-    },
-    "offsetY": {
-      "title": "Offset Y",
-      "default": 0,
-      "type": "number",
-      "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 1
-    },
     "cornerRadius": {
       "title": "Roundness",
       "default": 0,
@@ -558,6 +380,175 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "minimum": 5,
       "maximum": 95,
       "multipleOf": 1
+    },
+    "width": {
+      "title": "Size",
+      "default": 512,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 8000
+    },
+    "height": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 8000,
+      "default": 512
+    },
+    "scale": {
+      "title": "Scale",
+      "default": 100,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 400,
+      "multipleOf": 1
+    },
+    "relativeWidth": {
+      "title": "Relative width",
+      "default": 100,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "offsetX": {
+      "title": "Offset",
+      "default": 0,
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+    },
+    "offsetY": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    },
+    "rotation": {
+      "title": "Angle",
+      "default": 0,
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "color": {
+      "title": "Color",
+      "default": "#4c9caf",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "stops"
+          ],
+          "properties": {
+            "stops": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "color",
+                  "at"
+                ],
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "at": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              },
+              "minItems": 2
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "radial"
+              ]
+            },
+            "angle": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "innerFill": {
+      "title": "Inner filling",
+      "default": 100,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "strokeWidth": {
+      "title": "Thickness",
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200,
+      "multipleOf": 1
+    },
+    "strokeColor": {
+      "title": "Color",
+      "default": "#1c2535",
+      "type": "string",
+      "minLength": 1
+    },
+    "strokeDash": {
+      "title": "Style",
+      "default": "solid",
+      "type": "string",
+      "enum": [
+        "solid",
+        "dashed",
+        "dotted"
+      ]
+    },
+    "backgroundOpacity": {
+      "title": "Opacity",
+      "default": 100,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "fillFit": {
+      "title": "Fit",
+      "default": "cover",
+      "type": "string",
+      "enum": [
+        "cover",
+        "contain"
+      ]
+    },
+    "fillScale": {
+      "title": "Scale",
+      "default": 100,
+      "type": "number",
+      "minimum": 10,
+      "maximum": 1000,
+      "multipleOf": 0.1
+    },
+    "fillX": {
+      "title": "Offset",
+      "default": 0,
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+    },
+    "fillY": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
     }
   }
 }

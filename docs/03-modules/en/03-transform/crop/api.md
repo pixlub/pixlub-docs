@@ -20,8 +20,8 @@ Crops an area of the image
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | min 0 | **X**<br />X coordinate of the top-left corner of the area to crop |
-| `y` | `number` | `0` | min 0 | **Y**<br />Y coordinate of the top-left corner of the area to crop |
+| `x` | `number`<br />*Vector* | `0` | min 0 | **Position : X**<br />Top-left corner of the kept area.<br />*Vector* : Axis of a vector, with `y`. |
+| `y` | `number`<br />*Vector* | `0` | min 0 | **Position : Y**<br />*Vector* : Axis of a vector, with `x`. |
 
 ### Dimensions
 
@@ -206,16 +206,15 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": 0
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "default": 0
     },
     "width": {
       "title": "Width",

@@ -21,7 +21,7 @@ Réduit le nombre de niveaux par canal (aplats stylisés, cel shading)
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
 | `levels` | `number` | `4` | min 2 · max 256 · pas de 1 | **Niveau**<br />Nombre de paliers gardés par canal. 2 ne laisse que le noir et le plein, 256 laisse l'image intacte. |
-| `applyToAlpha` | `boolean` | `false` |  | **Appliquer à la transparence** |
+| `applyToAlpha` | `boolean` | `false` |  | **Appliquer à la transparence**<br />Traite aussi la transparence. |
 
 ### Fusion
 

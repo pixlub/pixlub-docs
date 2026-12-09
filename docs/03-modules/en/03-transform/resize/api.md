@@ -28,7 +28,7 @@ Changes the image dimensions
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `algorithm` | `string` | `"bilinear"` | `bilinear` Bilinear<br />`nearest` Nearest neighbor<br />`bicubic` Bicubic | **Algorithm** |
+| `algorithm` | `string` | `"bilinear"` | `bilinear` Bilinear<br />`nearest` Nearest neighbor<br />`bicubic` Bicubic | **Algorithm**<br />How pixels are recomputed. |
 
 ### Size
 

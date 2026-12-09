@@ -40,8 +40,8 @@ Projette une ombre (extérieure ou intérieure) à partir de l'alpha de l'image
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `offsetX` | `number` | `1.5` | min -50 % · max 50 % · pas de 0.1 | **X**<br />Décalage horizontal de l'ombre, en % de la largeur de l'image. Positif vers la droite. |
-| `offsetY` | `number` | `1.5` | min -50 % · max 50 % · pas de 0.1 | **Y**<br />Décalage vertical de l'ombre, en % de la hauteur de l'image. Positif vers le bas. |
+| `offsetX` | `number`<br />*Vecteur* | `1.5` | min -50 % · max 50 % | **Décalage : X**<br />Décale l'ombre.<br />*Vecteur* : Axe d'un vecteur, avec `offsetY`. |
+| `offsetY` | `number`<br />*Vecteur* | `1.5` | min -50 % · max 50 % | **Décalage : Y**<br />*Vecteur* : Axe d'un vecteur, avec `offsetX`. |
 
 ### Taille
 
@@ -337,20 +337,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "multipleOf": 1
     },
     "offsetX": {
-      "title": "X",
+      "title": "Offset",
       "default": 1.5,
       "type": "number",
       "minimum": -50,
-      "maximum": 50,
-      "multipleOf": 0.1
+      "maximum": 50
     },
     "offsetY": {
-      "title": "Y",
-      "default": 1.5,
       "type": "number",
       "minimum": -50,
       "maximum": 50,
-      "multipleOf": 0.1
+      "default": 1.5
     },
     "frameMethod": {
       "title": "Method",

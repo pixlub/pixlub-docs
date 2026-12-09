@@ -40,8 +40,8 @@ Proyecta una sombra (exterior o interior) a partir del alfa de la imagen
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `offsetX` | `number` | `1.5` | mín. -50 % · máx. 50 % · paso de 0.1 | **X**<br />Desplazamiento horizontal de la sombra, en % del ancho de la imagen. Positivo hacia la derecha. |
-| `offsetY` | `number` | `1.5` | mín. -50 % · máx. 50 % · paso de 0.1 | **Y**<br />Desplazamiento vertical de la sombra, en % del alto de la imagen. Positivo hacia abajo. |
+| `offsetX` | `number`<br />*Vector* | `1.5` | mín. -50 % · máx. 50 % | **Desplazamiento : X**<br />Desplaza la sombra.<br />*Vector* : Eje de un vector, con `offsetY`. |
+| `offsetY` | `number`<br />*Vector* | `1.5` | mín. -50 % · máx. 50 % | **Desplazamiento : Y**<br />*Vector* : Eje de un vector, con `offsetX`. |
 
 ### Tamaño
 
@@ -337,20 +337,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "multipleOf": 1
     },
     "offsetX": {
-      "title": "X",
+      "title": "Offset",
       "default": 1.5,
       "type": "number",
       "minimum": -50,
-      "maximum": 50,
-      "multipleOf": 0.1
+      "maximum": 50
     },
     "offsetY": {
-      "title": "Y",
-      "default": 1.5,
       "type": "number",
       "minimum": -50,
       "maximum": 50,
-      "multipleOf": 0.1
+      "default": 1.5
     },
     "frameMethod": {
       "title": "Method",

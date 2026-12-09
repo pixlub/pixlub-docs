@@ -20,8 +20,8 @@ Moves the texture in X and Y, in % of the image
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **X**<br />Horizontal offset of the texture, in % of the width |
-| `y` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **Y**<br />Vertical offset of the texture, in % of the height |
+| `x` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Offset : X**<br />Slides the texture.<br />*Vector* : Axis of a vector, with `y`. |
+| `y` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Offset : Y**<br />*Vector* : Axis of a vector, with `x`. |
 
 ### Size
 
@@ -175,20 +175,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Offset",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "frameMethod": {
       "title": "Method",

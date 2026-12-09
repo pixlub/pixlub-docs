@@ -29,8 +29,8 @@ Alinea varias imágenes una al lado de otra o apiladas (banners, comparativas)
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `bgTransparent` | `boolean` | `true` |  | **Transparente** |
-| `bgColor` | `Color`<br />*Color sólido* | `"#ffffff"` |  | **Color**<br />*Color sólido* : Color CSS: `#rrggbb`, `#rrggbbaa`, `rgb()` o `hsl()`. |
+| `bgTransparent` | `boolean` | `true` |  | **Transparente**<br />Deja el fondo vacío. |
+| `bgColor` | `Color`<br />*Color sólido* | `"#ffffff"` |  | **Color**<br />Color detrás de las imágenes.<br />*Color sólido* : Color CSS: `#rrggbb`, `#rrggbbaa`, `rgb()` o `hsl()`. |
 
 ## Ejemplos
 

@@ -40,8 +40,8 @@ Casts a shadow (outer or inner) from the image alpha
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `offsetX` | `number` | `1.5` | min -50 % · max 50 % · step 0.1 | **X**<br />Horizontal offset of the shadow, in % of the image width. Positive to the right. |
-| `offsetY` | `number` | `1.5` | min -50 % · max 50 % · step 0.1 | **Y**<br />Vertical offset of the shadow, in % of the image height. Positive downwards. |
+| `offsetX` | `number`<br />*Vector* | `1.5` | min -50 % · max 50 % | **Offset : X**<br />Shifts the shadow.<br />*Vector* : Axis of a vector, with `offsetY`. |
+| `offsetY` | `number`<br />*Vector* | `1.5` | min -50 % · max 50 % | **Offset : Y**<br />*Vector* : Axis of a vector, with `offsetX`. |
 
 ### Size
 
@@ -337,20 +337,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "multipleOf": 1
     },
     "offsetX": {
-      "title": "X",
+      "title": "Offset",
       "default": 1.5,
       "type": "number",
       "minimum": -50,
-      "maximum": 50,
-      "multipleOf": 0.1
+      "maximum": 50
     },
     "offsetY": {
-      "title": "Y",
-      "default": 1.5,
       "type": "number",
       "minimum": -50,
       "maximum": 50,
-      "multipleOf": 0.1
+      "default": 1.5
     },
     "frameMethod": {
       "title": "Method",

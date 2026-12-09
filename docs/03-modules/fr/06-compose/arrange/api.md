@@ -29,8 +29,8 @@ Aligne plusieurs images côte à côte ou empilées (bandeaux, comparatifs)
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `bgTransparent` | `boolean` | `true` |  | **Transparent** |
-| `bgColor` | `Color`<br />*Couleur unie* | `"#ffffff"` |  | **Couleur**<br />*Couleur unie* : Couleur CSS : `#rrggbb`, `#rrggbbaa`, `rgb()` ou `hsl()`. |
+| `bgTransparent` | `boolean` | `true` |  | **Transparent**<br />Laisse le fond vide. |
+| `bgColor` | `Color`<br />*Couleur unie* | `"#ffffff"` |  | **Couleur**<br />Couleur derrière les images.<br />*Couleur unie* : Couleur CSS : `#rrggbb`, `#rrggbbaa`, `rgb()` ou `hsl()`. |
 
 ## Exemples
 

@@ -20,7 +20,7 @@ Genera un ruido procedural (Perlin, simplex, aleatorio, Voronoi, puntos, cubista
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `type` | `string` | `"perlin"` | `perlin` Perlin<br />`simplex` Simplex<br />`random` Aleatorio<br />`voronoi` Voronoi<br />`spots` Puntos<br />`cubist` Cubista<br />`shard` Esquirlas | **Tipo** |
+| `type` | `string` | `"perlin"` | `perlin` Perlin<br />`simplex` Simplex<br />`random` Aleatorio<br />`voronoi` Voronoi<br />`spots` Puntos<br />`cubist` Cubista<br />`shard` Esquirlas | **Tipo**<br />Familia del patrón de ruido. |
 
 ### Perlin
 
@@ -95,8 +95,8 @@ Genera un ruido procedural (Perlin, simplex, aleatorio, Voronoi, puntos, cubista
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `posX` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **X**<br />Desplaza el ruido horizontalmente sin cambiar su forma, en % del ancho: sirve para encuadrar una zona que le guste. |
-| `posY` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **Y**<br />Desplaza el ruido verticalmente sin cambiar su forma, en % del alto. |
+| `posX` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Posición : X**<br />Mueve el ruido sin cambiar su forma.<br />*Vector* : Eje de un vector, con `posY`. |
+| `posY` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Posición : Y**<br />*Vector* : Eje de un vector, con `posX`. |
 | `rotation` | `number` | `0` | mín. -180 ° · máx. 180 ° · paso de 1 | **Rotación**<br />Hace girar el motivo dentro de la imagen. |
 | `scale` | `number` | `64` | mín. 1 px · máx. 1024 px · paso de 1 | **Escala**<br />Tamaño del ruido en píxeles. |
 | `tileOverlap` | `number` | `0` | mín. 0 % · máx. 50 % | **Solapamiento (mosaico)**<br />Funde el borde derecho con el izquierdo (y el inferior con el superior) en este ancho, para que la imagen se repita sin costuras visibles. |
@@ -105,8 +105,8 @@ Genera un ruido procedural (Perlin, simplex, aleatorio, Voronoi, puntos, cubista
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `width` | `number` | `512` | mín. 1 px · máx. 8000 px · paso de 1 | **Ancho**<br />Ancho de la imagen generada. Se ignora si hay una imagen conectada a la entrada de fusión. |
-| `height` | `number` | `512` | mín. 1 px · máx. 8000 px · paso de 1 | **Alto**<br />Alto de la imagen generada. Se ignora si hay una imagen conectada a la entrada de fusión. |
+| `width` | `number`<br />*Vector* | `512` | mín. 1 px · máx. 8000 px | **Tamaño : An**<br />Tamaño de la imagen generada.<br />*Vector* : Eje de un vector, con `height`. |
+| `height` | `number`<br />*Vector* | `512` | mín. 1 px · máx. 8000 px | **Tamaño : Al**<br />*Vector* : Eje de un vector, con `width`. |
 
 ### Posprocesamiento
 
@@ -506,20 +506,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "minimum": 0
     },
     "posX": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "posY": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "rotation": {
       "title": "Rotation",
@@ -545,20 +542,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "maximum": 50
     },
     "width": {
-      "title": "Width",
+      "title": "Size",
       "default": 512,
       "type": "number",
       "minimum": 1,
-      "maximum": 8000,
-      "multipleOf": 1
+      "maximum": 8000
     },
     "height": {
-      "title": "Height",
-      "default": 512,
       "type": "number",
       "minimum": 1,
       "maximum": 8000,
-      "multipleOf": 1
+      "default": 512
     },
     "autoLevel": {
       "title": "Auto level",

@@ -20,8 +20,8 @@ Recorta una zona de la imagen
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | mín. 0 | **X**<br />Coordenada X de la esquina superior izquierda de la zona que se va a recortar |
-| `y` | `number` | `0` | mín. 0 | **Y**<br />Coordenada Y de la esquina superior izquierda de la zona que se va a recortar |
+| `x` | `number`<br />*Vector* | `0` | mín. 0 | **Posición : X**<br />Esquina superior izquierda de la zona conservada.<br />*Vector* : Eje de un vector, con `y`. |
+| `y` | `number`<br />*Vector* | `0` | mín. 0 | **Posición : Y**<br />*Vector* : Eje de un vector, con `x`. |
 
 ### Dimensiones
 
@@ -206,16 +206,15 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": 0
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "default": 0
     },
     "width": {
       "title": "Width",

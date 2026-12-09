@@ -41,6 +41,8 @@ Al abrirlo, una ventana propone tres puntos de partida:
 | Imagen | Una imagen en color, con transparencia. |
 | Canal | Una imagen en escala de grises: un canal R, G, B o A, una máscara. |
 | Número | Un valor, procedente de los módulos **Valores** (tamaño de imagen, suma…). |
+| Vector2D | Dos números juntos, X e Y: una posición, un desplazamiento, un tamaño. |
+| Vector3D | Tres números juntos, X, Y y Z, para los ajustes 3D. |
 | Color | Un color sólido. |
 | Paleta | Una lista de colores. |
 | Lote | Un conjunto de imágenes procesadas juntas. |

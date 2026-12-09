@@ -61,8 +61,8 @@ Desenfoque gaussiano, de movimiento, de rotación o de zoom (centro interactivo)
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `centerX` | `number` | `50` | mín. 0 % · máx. 100 % · paso de 0.1 | **X**<br />Posición horizontal del centro del desenfoque, en % del ancho |
-| `centerY` | `number` | `50` | mín. 0 % · máx. 100 % · paso de 0.1 | **Y**<br />Posición vertical del centro del desenfoque, en % del alto |
+| `centerX` | `number`<br />*Vector* | `50` | mín. 0 % · máx. 100 % | **Centro : X**<br />Centro del desenfoque.<br />*Vector* : Eje de un vector, con `centerY`. |
+| `centerY` | `number`<br />*Vector* | `50` | mín. 0 % · máx. 100 % | **Centro : Y**<br />*Vector* : Eje de un vector, con `centerX`. |
 
 ### Tamaño
 
@@ -263,20 +263,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "maximum": 100
     },
     "centerX": {
-      "title": "X",
+      "title": "Center",
       "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "centerY": {
-      "title": "Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 50
     },
     "frameMethod": {
       "title": "Method",

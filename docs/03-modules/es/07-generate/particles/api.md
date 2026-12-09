@@ -35,8 +35,8 @@ Dispersa una imagen de origen (o una mezcla de imágenes de un lote) en partícu
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `width` | `number` | `512` | mín. 1 px · máx. 4000 px · paso de 1 | **Ancho**<br />Ancho de la zona de emisión. |
-| `height` | `number` | `512` | mín. 1 px · máx. 4000 px · paso de 1 | **Alto**<br />Alto de la zona de emisión. |
+| `width` | `number`<br />*Vector* | `512` | mín. 1 px · máx. 4000 px | **Tamaño : An**<br />Tamaño de la zona de emisión.<br />*Vector* : Eje de un vector, con `height`. |
+| `height` | `number`<br />*Vector* | `512` | mín. 1 px · máx. 4000 px | **Tamaño : Al**<br />*Vector* : Eje de un vector, con `width`. |
 
 ### Centro y radio
 
@@ -44,8 +44,8 @@ Dispersa una imagen de origen (o una mezcla de imágenes de un lote) en partícu
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `centerX` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **Desplazamiento X**<br />Desplazamiento horizontal del centro de la emisión desde el medio, en % del ancho. |
-| `centerY` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **Desplazamiento Y**<br />Desplazamiento vertical del centro de la emisión desde el medio, en % del alto. |
+| `centerX` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Centro : X**<br />Desplaza el centro de la emisión.<br />*Vector* : Eje de un vector, con `centerY`. |
+| `centerY` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Centro : Y**<br />*Vector* : Eje de un vector, con `centerX`. |
 | `radius` | `number` | `220` | mín. 1 px · máx. 4000 px · paso de 1 | **Radio**<br />Radio de la emisión. |
 
 ### Trazado
@@ -505,36 +505,30 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "multipleOf": 1
     },
     "width": {
-      "title": "Width",
+      "title": "Size",
       "default": 512,
       "type": "number",
       "minimum": 1,
-      "maximum": 4000,
-      "multipleOf": 1
+      "maximum": 4000
     },
     "height": {
-      "title": "Height",
-      "default": 512,
       "type": "number",
       "minimum": 1,
       "maximum": 4000,
-      "multipleOf": 1
+      "default": 512
     },
     "centerX": {
-      "title": "Offset X",
+      "title": "Center",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "centerY": {
-      "title": "Offset Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "radius": {
       "title": "Radius",

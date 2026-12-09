@@ -28,8 +28,8 @@ Répète un secteur en symétrie radiale
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `centerX` | `number` | `50` | min 0 % · max 100 % · pas de 0.1 | **X**<br />Position horizontale du centre, en % de la largeur |
-| `centerY` | `number` | `50` | min 0 % · max 100 % · pas de 0.1 | **Y**<br />Position verticale du centre, en % de la hauteur |
+| `centerX` | `number`<br />*Vecteur* | `50` | min 0 % · max 100 % | **Centre : X**<br />Centre du kaléidoscope.<br />*Vecteur* : Axe d'un vecteur, avec `centerY`. |
+| `centerY` | `number`<br />*Vecteur* | `50` | min 0 % · max 100 % | **Centre : Y**<br />*Vecteur* : Axe d'un vecteur, avec `centerX`. |
 
 ### Taille
 
@@ -204,20 +204,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "type": "boolean"
     },
     "centerX": {
-      "title": "X",
+      "title": "Center",
       "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "centerY": {
-      "title": "Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 50
     },
     "frameMethod": {
       "title": "Method",

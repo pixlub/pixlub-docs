@@ -164,6 +164,9 @@ Les modules marqués **API** s'appellent par l'[API](../../02-api/fr/01-getting-
 | [Multiplication](./09-operation/multiply/README.md) | Produit de deux entrées (A × B). | — |
 | [Division](./09-operation/divide/README.md) | Quotient de deux entrées (A ÷ B), 0 si B = 0. | — |
 | [Taille image](./09-operation/size/README.md) | Largeur et hauteur de l'image en entrée. | — |
+| [Vector2D](./09-operation/vector2/README.md) | Réunit deux nombres en un vecteur (X, Y). | — |
+| [Vector3D](./09-operation/vector3/README.md) | Réunit trois nombres en un vecteur (X, Y, Z). | — |
+| [Vector split](./09-operation/vectorSplit/README.md) | Sépare un vecteur en ses nombres X, Y et Z. | — |
 
 ## Texte
 

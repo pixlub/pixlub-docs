@@ -35,8 +35,8 @@ Scatters a source image (or a mix of images from a batch) into particles (emissi
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `width` | `number` | `512` | min 1 px · max 4000 px · step 1 | **Width**<br />Width of the emission area. |
-| `height` | `number` | `512` | min 1 px · max 4000 px · step 1 | **Height**<br />Height of the emission area. |
+| `width` | `number`<br />*Vector* | `512` | min 1 px · max 4000 px | **Size : W**<br />Size of the emission area.<br />*Vector* : Axis of a vector, with `height`. |
+| `height` | `number`<br />*Vector* | `512` | min 1 px · max 4000 px | **Size : H**<br />*Vector* : Axis of a vector, with `width`. |
 
 ### Center & radius
 
@@ -44,8 +44,8 @@ Scatters a source image (or a mix of images from a batch) into particles (emissi
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `centerX` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **Offset X**<br />Horizontal offset of the emission center from the middle, in % of the width. |
-| `centerY` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **Offset Y**<br />Vertical offset of the emission center from the middle, in % of the height. |
+| `centerX` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Center : X**<br />Shifts the center of the emission.<br />*Vector* : Axis of a vector, with `centerY`. |
+| `centerY` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Center : Y**<br />*Vector* : Axis of a vector, with `centerX`. |
 | `radius` | `number` | `220` | min 1 px · max 4000 px · step 1 | **Radius**<br />Radius of the emission. |
 
 ### Path
@@ -505,36 +505,30 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "multipleOf": 1
     },
     "width": {
-      "title": "Width",
+      "title": "Size",
       "default": 512,
       "type": "number",
       "minimum": 1,
-      "maximum": 4000,
-      "multipleOf": 1
+      "maximum": 4000
     },
     "height": {
-      "title": "Height",
-      "default": 512,
       "type": "number",
       "minimum": 1,
       "maximum": 4000,
-      "multipleOf": 1
+      "default": 512
     },
     "centerX": {
-      "title": "Offset X",
+      "title": "Center",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "centerY": {
-      "title": "Offset Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "radius": {
       "title": "Radius",

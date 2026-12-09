@@ -20,21 +20,16 @@ Mueve, gira, escala, voltea y desvanece la imagen de una vez
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **X**<br />Desplazamiento horizontal, en % del ancho. |
-| `y` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **Y**<br />Desplazamiento vertical, en % del alto. |
+| `x` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Posición : X**<br />Mueve la imagen.<br />*Vector* : Eje de un vector, con `y`. |
+| `y` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Posición : Y**<br />*Vector* : Eje de un vector, con `x`. |
 
 ### Escala
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
 | `scale` | `number` | `100` | mín. 0 % · máx. 400 % · paso de 0.1 | **Escala**<br />Escala de la imagen, en ambos ejes. |
-
-#### Escala no uniforme
-
-| Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
-| --- | --- | --- | --- | --- |
-| `scaleX` | `number` | `100` | mín. 0 % · máx. 400 % · paso de 0.1 | **X**<br />Escala horizontal, además de la escala general. |
-| `scaleY` | `number` | `100` | mín. 0 % · máx. 400 % · paso de 0.1 | **Y**<br />Escala vertical, además de la escala general. |
+| `scaleX` | `number`<br />*Vector* | `100` | mín. 0 % · máx. 400 % | **Escala no uniforme : An**<br />Estira a lo ancho y a lo alto.<br />*Vector* : Eje de un vector, con `scaleY`. |
+| `scaleY` | `number`<br />*Vector* | `100` | mín. 0 % · máx. 400 % | **Escala no uniforme : Al**<br />*Vector* : Eje de un vector, con `scaleX`. |
 
 ### Rotación
 
@@ -222,20 +217,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "scale": {
       "title": "Scale",
@@ -246,20 +238,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "multipleOf": 0.1
     },
     "scaleX": {
-      "title": "X",
+      "title": "Non-uniform scale",
       "default": 100,
       "type": "number",
       "minimum": 0,
-      "maximum": 400,
-      "multipleOf": 0.1
+      "maximum": 400
     },
     "scaleY": {
-      "title": "Y",
-      "default": 100,
       "type": "number",
       "minimum": 0,
       "maximum": 400,
-      "multipleOf": 0.1
+      "default": 100
     },
     "rotation": {
       "title": "Rotation",

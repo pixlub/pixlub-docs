@@ -21,8 +21,8 @@ Reconstruye mediante IA (nuestros servicios) el relieve 3D del objeto y luego dr
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `anchorX` | `number` | `50` | mín. 0 % · máx. 100 % · paso de 0.1 | **X**<br />Posición horizontal de la imagen sobre la superficie del objeto. |
-| `anchorY` | `number` | `50` | mín. 0 % · máx. 100 % · paso de 0.1 | **Y**<br />Posición vertical de la imagen sobre la superficie del objeto. |
+| `anchorX` | `number`<br />*Vector* | `50` | mín. 0 % · máx. 100 % | **Posición : X**<br />Coloca la imagen sobre el objeto.<br />*Vector* : Eje de un vector, con `anchorY`. |
+| `anchorY` | `number`<br />*Vector* | `50` | mín. 0 % · máx. 100 % | **Posición : Y**<br />*Vector* : Eje de un vector, con `anchorX`. |
 | `size` | `number` | `40` | mín. 1 % · máx. 150 % · paso de 0.1 | **Tamaño**<br />Tamaño de la imagen colocada, en porcentaje del ancho del objeto. |
 | `rotation` | `number` | `0` | mín. -180 ° · máx. 180 ° · paso de 1 | **Rotación**<br />Rotación de la imagen colocada, en grados. |
 | `reliefDepth` | `number` | `100` | mín. 0 % · máx. 300 % · paso de 1 | **Profundidad del relieve**<br />Acentúa o aplana la forma reconstruida. |
@@ -257,20 +257,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
   "additionalProperties": false,
   "properties": {
     "anchorX": {
-      "title": "X",
+      "title": "Position",
       "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "anchorY": {
-      "title": "Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 50
     },
     "size": {
       "title": "Size",

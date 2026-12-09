@@ -20,8 +20,8 @@ Découpe une zone de l'image
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | min 0 | **X**<br />Coordonnée X du coin supérieur gauche de la zone à découper |
-| `y` | `number` | `0` | min 0 | **Y**<br />Coordonnée Y du coin supérieur gauche de la zone à découper |
+| `x` | `number`<br />*Vecteur* | `0` | min 0 | **Position : X**<br />Coin haut gauche de la zone gardée.<br />*Vecteur* : Axe d'un vecteur, avec `y`. |
+| `y` | `number`<br />*Vecteur* | `0` | min 0 | **Position : Y**<br />*Vecteur* : Axe d'un vecteur, avec `x`. |
 
 ### Dimensions
 
@@ -206,16 +206,15 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": 0
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "default": 0
     },
     "width": {
       "title": "Width",

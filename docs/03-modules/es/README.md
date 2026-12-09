@@ -164,6 +164,9 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | [Multiplicación](./09-operation/multiply/README.md) | Producto de dos entradas (A × B). | — |
 | [División](./09-operation/divide/README.md) | Cociente de dos entradas (A ÷ B); 0 si B = 0. | — |
 | [Tamaño de imagen](./09-operation/size/README.md) | Ancho y alto de la imagen de entrada. | — |
+| [Vector2D](./09-operation/vector2/README.md) | Une dos números en un vector (X, Y). | — |
+| [Vector3D](./09-operation/vector3/README.md) | Une tres números en un vector (X, Y, Z). | — |
+| [Vector split](./09-operation/vectorSplit/README.md) | Separa un vector en sus números X, Y y Z. | — |
 
 ## Texto
 

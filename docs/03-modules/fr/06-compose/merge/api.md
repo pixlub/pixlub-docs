@@ -25,8 +25,8 @@ Superpose une ou plusieurs images (calques) sur une autre
 | --- | --- | --- | --- | --- |
 | `scale` | `number` | `100` | min 1 % · max 800 % · pas de 1 | **Échelle**<br />Échelle du calque. |
 | `rotation` | `number` | `0` | min -180 ° · max 180 ° · pas de 1 | **Rotation**<br />Rotation du calque. |
-| `offsetX` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **X**<br />Décalage horizontal du calque depuis le centre, en % de la largeur de la base. |
-| `offsetY` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **Y**<br />Décalage vertical du calque depuis le centre, en % de la hauteur de la base. |
+| `offsetX` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : X**<br />Décale le calque depuis le centre, en % de la base.<br />*Vecteur* : Axe d'un vecteur, avec `offsetY`. |
+| `offsetY` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : Y**<br />*Vecteur* : Axe d'un vecteur, avec `offsetX`. |
 
 ### Calque
 
@@ -219,8 +219,7 @@ Les valeurs structurées des réglages, détaillées comme des classes : chaque 
 | --- | --- | --- |
 | `scale` | `number` | *facultatif* · Échelle du calque. De 1 à 800 %. `100` par défaut. |
 | `rotation` | `number` | *facultatif* · Rotation du calque. De -180 à 180 °. `0` par défaut. |
-| `offsetX` | `number` | *facultatif* · Décalage horizontal du calque depuis le centre, en % de la largeur de la base. De -100 à 100 %. `0` par défaut. |
-| `offsetY` | `number` | *facultatif* · Décalage vertical du calque depuis le centre, en % de la hauteur de la base. De -100 à 100 %. `0` par défaut. |
+| `offsetX` | `number` | *facultatif* · Décale le calque depuis le centre, en % de la base. De -100 à 100 %. `0` par défaut. |
 | `opacity` | `number` | *facultatif* · Opacité du calque. De 0 à 100 %. `100` par défaut. |
 | `blendMode` | `string` | *facultatif* · Mode de fusion du calque. `"normal"` par défaut.<br />`normal` Normal : Le calque recouvre ce qui est dessous.<br />`multiply` Produit : Fonce : le blanc disparaît.<br />`screen` Écran : Éclaircit : le noir disparaît.<br />`overlay` Incrustation : Renforce le contraste du dessous.<br />`darken` Obscurcir : Garde le plus sombre des deux.<br />`color-burn` Densité + : Fonce en saturant les couleurs.<br />`lighten` Éclaircir : Garde le plus clair des deux.<br />`color-dodge` Densité - : Éclaircit jusqu'à l'éclat.<br />`soft-light` Lumière douce : Contraste doux, comme une lumière diffuse.<br />`hard-light` Lumière crue : Contraste franc, comme un projecteur.<br />`difference` Différence : Inverse là où le calque est clair.<br />`exclusion` Exclusion : Comme Différence, en plus doux.<br />`hue` Teinte : Prend seulement la teinte du calque.<br />`saturation` Saturation : Prend seulement la saturation du calque.<br />`color` Couleur : Prend teinte et saturation, garde la clarté.<br />`luminosity` Luminosité : Prend seulement la clarté du calque. |
 
@@ -262,20 +261,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "multipleOf": 1
     },
     "offsetX": {
-      "title": "X",
+      "title": "Offset",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "offsetY": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "opacity": {
       "title": "Opacity",
@@ -338,20 +334,11 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
             "multipleOf": 1
           },
           "offsetX": {
-            "title": "X",
+            "title": "Offset",
             "default": 0,
             "type": "number",
             "minimum": -100,
-            "maximum": 100,
-            "multipleOf": 0.1
-          },
-          "offsetY": {
-            "title": "Y",
-            "default": 0,
-            "type": "number",
-            "minimum": -100,
-            "maximum": 100,
-            "multipleOf": 0.1
+            "maximum": 100
           },
           "opacity": {
             "title": "Opacity",

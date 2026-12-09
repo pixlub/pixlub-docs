@@ -23,58 +23,6 @@ Generates a shape filled with a solid color or a gradient
 | --- | --- | --- | --- | --- |
 | `shape` | `string` | `"rectangle"` | `rectangle` Rectangle<br />`circle` Circle<br />`ellipse` Ellipse<br />`ring` Ring<br />`triangle` Triangle<br />`diamond` Diamond<br />`polygon` Polygon<br />`star` Star | **Shape**<br />Shape to generate. |
 
-### Color
-
-| Setting | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `color` | [`Color | ColorGradient`](#type-colorgradient)<br />*Color or gradient* | `"#4c9caf"` |  | **Color**<br />Solid color or gradient of the shape.<br />*Color or gradient* : A CSS color (`"#ff8800"`) for a flat fill, or a `ColorGradient` object for a gradient.<br />Color \| ColorGradient structure and example : [`ColorGradient`](#type-colorgradient), [`GradientStop`](#type-gradientstop) |
-| `innerFill` | `number` | `100` | min 0 % · max 100 % · step 1 | **Inner filling**<br />The edge of the shape that is attenuated from the center. |
-
-### Background
-
-| Setting | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `backgroundOpacity` | `number` | `100` | min 0 % · max 100 % · step 1 | **Opacity**<br />Opacity of the image connected to the Background input, painted under the shape. |
-
-### Media in the shape
-
-| Setting | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `fillFit` | `string` | `"cover"` | `cover` Fill : The media covers the whole shape, cropped if needed.<br />`contain` Whole : The whole media fits in the shape; its colour shows around it. | **Fit**<br />How the media connected to the Media input fits the shape. |
-| `fillScale` | `number` | `100` | min 10 % · max 1000 % · step 0.1 | **Scale**<br />Scale of the media once fitted; 100% = fitted. |
-| `fillX` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **Offset X**<br />Horizontal shift of the media, as a share of half the shape width. |
-| `fillY` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **Offset Y**<br />Vertical shift of the media, as a share of half the shape height. |
-
-### Outline
-
-| Setting | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `strokeWidth` | `number` | `0` | min 0 px · max 200 px · step 1 | **Thickness**<br />Thickness of the shape outline. |
-| `strokeColor` | `Color`<br />*Solid color* | `"#1c2535"` |  | **Color**<br />Color of the shape outline.<br />*Solid color* : CSS color: `#rrggbb`, `#rrggbbaa`, `rgb()` or `hsl()`. |
-| `strokeDash` | `string` | `"solid"` | `solid` Solid<br />`dashed` Dashed<br />`dotted` Dotted | **Style**<br />Solid, dashed or dotted outline. |
-
-### Rotation
-
-| Setting | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `rotation` | `number` | `0` | min -180 ° · max 180 ° | **Angle**<br />Rotation angle of the shape. |
-
-### Dimensions
-
-| Setting | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `width` | `number` | `512` | min 1 px · max 8000 px · step 1 | **Width**<br />Zone width. Ignored when an image is connected to the Background input: the zone then takes its dimensions. |
-| `height` | `number` | `512` | min 1 px · max 8000 px · step 1 | **Height**<br />Zone height. Ignored when an image is connected to the Background input: the zone then takes its dimensions. |
-| `scale` | `number` | `100` | min 1 % · max 400 % · step 1 | **Scale**<br />Scale of the shape relative to the zone width. |
-| `relativeWidth` | `number` | `100` | min 1 % · max 100 % · step 1 | **Relative width**<br />Width of the shape relative to the zone width. |
-
-### Position
-
-| Setting | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `offsetX` | `number` | `0` | min -100 % · max 100 % · step 1 | **Offset X**<br />Horizontal shift of the shape from the center. |
-| `offsetY` | `number` | `0` | min -100 % · max 100 % · step 1 | **Offset Y**<br />Vertical shift of the shape from the center. |
-
 ### Corners
 
 > These settings only count when `shape` = `rectangle` (Rectangle).
@@ -83,10 +31,10 @@ Generates a shape filled with a solid color or a gradient
 | --- | --- | --- | --- | --- |
 | `cornerRadius` | `number` | `0` | min 0 % · max 100 % · step 1 | **Roundness**<br />Corner roundness, as a share of half the shorter side: 100% makes a pill.<br />*Applies when `cornerEach` = `false`.* |
 | `cornerEach` | `boolean` | `false` |  | **Each corner**<br />Each corner has its own roundness. |
-| `cornerTL` | `number` |  | min 0 % · max 100 % · step 1 | **Top left**<br />*Applies when `cornerEach` = `true`.* |
-| `cornerTR` | `number` |  | min 0 % · max 100 % · step 1 | **Top right**<br />*Applies when `cornerEach` = `true`.* |
-| `cornerBR` | `number` |  | min 0 % · max 100 % · step 1 | **Bottom right**<br />*Applies when `cornerEach` = `true`.* |
-| `cornerBL` | `number` |  | min 0 % · max 100 % · step 1 | **Bottom left**<br />*Applies when `cornerEach` = `true`.* |
+| `cornerTL` | `number` |  | min 0 % · max 100 % · step 1 | **Top left**<br />Rounding of the top-left corner.<br />*Applies when `cornerEach` = `true`.* |
+| `cornerTR` | `number` |  | min 0 % · max 100 % · step 1 | **Top right**<br />Rounding of the top-right corner.<br />*Applies when `cornerEach` = `true`.* |
+| `cornerBR` | `number` |  | min 0 % · max 100 % · step 1 | **Bottom right**<br />Rounding of the bottom-right corner.<br />*Applies when `cornerEach` = `true`.* |
+| `cornerBL` | `number` |  | min 0 % · max 100 % · step 1 | **Bottom left**<br />Rounding of the bottom-left corner.<br />*Applies when `cornerEach` = `true`.* |
 
 ### Ring
 
@@ -113,6 +61,58 @@ Generates a shape filled with a solid color or a gradient
 | `starPoints` | `number` | `5` | min 3 · max 12 · step 1 | **Branches**<br />Number of points of the star. |
 | `innerRatio` | `number` | `50` | min 5 % · max 95 % · step 1 | **Inset**<br />Depth of the star inset, as a share of the outer radius. |
 
+### Dimensions
+
+| Setting | Type | Default | Allowed values | Description |
+| --- | --- | --- | --- | --- |
+| `width` | `number`<br />*Vector* | `512` | min 1 px · max 8000 px | **Size : W**<br />Size of the zone; the Background's when it is connected.<br />*Vector* : Axis of a vector, with `height`. |
+| `height` | `number`<br />*Vector* | `512` | min 1 px · max 8000 px | **Size : H**<br />*Vector* : Axis of a vector, with `width`. |
+| `scale` | `number` | `100` | min 1 % · max 400 % · step 1 | **Scale**<br />Scale of the shape relative to the zone width. |
+| `relativeWidth` | `number` | `100` | min 1 % · max 100 % · step 1 | **Relative width**<br />Width of the shape relative to the zone width. |
+
+### Position
+
+| Setting | Type | Default | Allowed values | Description |
+| --- | --- | --- | --- | --- |
+| `offsetX` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Offset : X**<br />Shifts the shape from the center.<br />*Vector* : Axis of a vector, with `offsetY`. |
+| `offsetY` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Offset : Y**<br />*Vector* : Axis of a vector, with `offsetX`. |
+
+### Rotation
+
+| Setting | Type | Default | Allowed values | Description |
+| --- | --- | --- | --- | --- |
+| `rotation` | `number` | `0` | min -180 ° · max 180 ° | **Angle**<br />Rotation angle of the shape. |
+
+### Color
+
+| Setting | Type | Default | Allowed values | Description |
+| --- | --- | --- | --- | --- |
+| `color` | [`Color | ColorGradient`](#type-colorgradient)<br />*Color or gradient* | `"#4c9caf"` |  | **Color**<br />Solid color or gradient of the shape.<br />*Color or gradient* : A CSS color (`"#ff8800"`) for a flat fill, or a `ColorGradient` object for a gradient.<br />Color \| ColorGradient structure and example : [`ColorGradient`](#type-colorgradient), [`GradientStop`](#type-gradientstop) |
+| `innerFill` | `number` | `100` | min 0 % · max 100 % · step 1 | **Inner filling**<br />The edge of the shape that is attenuated from the center. |
+
+### Outline
+
+| Setting | Type | Default | Allowed values | Description |
+| --- | --- | --- | --- | --- |
+| `strokeWidth` | `number` | `0` | min 0 px · max 200 px · step 1 | **Thickness**<br />Thickness of the shape outline. |
+| `strokeColor` | `Color`<br />*Solid color* | `"#1c2535"` |  | **Color**<br />Color of the shape outline.<br />*Solid color* : CSS color: `#rrggbb`, `#rrggbbaa`, `rgb()` or `hsl()`. |
+| `strokeDash` | `string` | `"solid"` | `solid` Solid<br />`dashed` Dashed<br />`dotted` Dotted | **Style**<br />Solid, dashed or dotted outline. |
+
+### Background
+
+| Setting | Type | Default | Allowed values | Description |
+| --- | --- | --- | --- | --- |
+| `backgroundOpacity` | `number` | `100` | min 0 % · max 100 % · step 1 | **Opacity**<br />Opacity of the image connected to the Background input, painted under the shape. |
+
+### Media in the shape
+
+| Setting | Type | Default | Allowed values | Description |
+| --- | --- | --- | --- | --- |
+| `fillFit` | `string` | `"cover"` | `cover` Fill : The media covers the whole shape, cropped if needed.<br />`contain` Whole : The whole media fits in the shape; its colour shows around it. | **Fit**<br />How the media connected to the Media input fits the shape. |
+| `fillScale` | `number` | `100` | min 10 % · max 1000 % · step 0.1 | **Scale**<br />Scale of the media once fitted; 100% = fitted. |
+| `fillX` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Offset : X**<br />Shifts the media inside the shape.<br />*Vector* : Axis of a vector, with `fillY`. |
+| `fillY` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Offset : Y**<br />*Vector* : Axis of a vector, with `fillX`. |
+
 ## Examples
 
 ### cURL
@@ -121,7 +121,7 @@ Generates a shape filled with a solid color or a gradient
 curl -X POST https://api.pixlub.com/v1/modules/solid \
   -H "X-API-Key: $PIXLUB_API_KEY" \
   -F background=@background.png \
-  -F 'params={"shape":"rectangle","color":"#4c9caf","innerFill":100}'
+  -F 'params={"shape":"rectangle","cornerRadius":0,"cornerEach":false}'
 ```
 
 ### JavaScript
@@ -131,7 +131,7 @@ import { openAsBlob } from 'node:fs'
 
 const form = new FormData()
 form.append('background', await openAsBlob('background.png'), 'background.png')
-form.append('params', JSON.stringify({"shape":"rectangle","color":"#4c9caf","innerFill":100}))
+form.append('params', JSON.stringify({"shape":"rectangle","cornerRadius":0,"cornerEach":false}))
 
 const res = await fetch('https://api.pixlub.com/v1/modules/solid', {
   method: 'POST',
@@ -152,7 +152,7 @@ res = requests.post(
     "https://api.pixlub.com/v1/modules/solid",
     headers={"X-API-Key": os.environ["PIXLUB_API_KEY"]},
     files=[("background", open("background.png", "rb"))],
-    data={"params": json.dumps({"shape": "rectangle", "color": "#4c9caf", "innerFill": 100})},
+    data={"params": json.dumps({"shape": "rectangle", "cornerRadius": 0, "cornerEach": False})},
 )
 res.raise_for_status()
 result = res.json()
@@ -166,7 +166,7 @@ print(output["url"])
 import pixlub
 
 client = pixlub.Client()  # PIXLUB_API_KEY, PIXLUB_BASE_URL
-result = client.tools.run("solid", inputs={"background": "background.png"}, params={"shape": "rectangle", "color": "#4c9caf", "innerFill": 100})
+result = client.tools.run("solid", inputs={"background": "background.png"}, params={"shape": "rectangle", "cornerRadius": 0, "cornerEach": False})
 result.save(f"solid{result.extension}")
 print(result.cost, result.credits_balance)
 ```
@@ -182,7 +182,7 @@ result, err := client.Tools.Run(ctx, "solid", pixlub.RunRequest{
     Inputs: map[string]pixlub.Source{
         "background": pixlub.FromPath("background.png"),
     },
-    Params: map[string]any{"shape": "rectangle", "color": "#4c9caf", "innerFill": 100},
+    Params: map[string]any{"shape": "rectangle", "cornerRadius": 0, "cornerEach": false},
 })
 if err != nil {
     log.Fatal(err)
@@ -308,184 +308,6 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
         "star"
       ]
     },
-    "color": {
-      "title": "Color",
-      "default": "#4c9caf",
-      "anyOf": [
-        {
-          "type": "string",
-          "minLength": 1
-        },
-        {
-          "type": "object",
-          "required": [
-            "stops"
-          ],
-          "properties": {
-            "stops": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "required": [
-                  "color",
-                  "at"
-                ],
-                "properties": {
-                  "color": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "at": {
-                    "type": "number",
-                    "minimum": 0,
-                    "maximum": 100
-                  }
-                }
-              },
-              "minItems": 2
-            },
-            "type": {
-              "type": "string",
-              "enum": [
-                "linear",
-                "radial"
-              ]
-            },
-            "angle": {
-              "type": "number"
-            }
-          }
-        }
-      ]
-    },
-    "innerFill": {
-      "title": "Inner filling",
-      "default": 100,
-      "type": "number",
-      "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 1
-    },
-    "backgroundOpacity": {
-      "title": "Opacity",
-      "default": 100,
-      "type": "number",
-      "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 1
-    },
-    "fillFit": {
-      "title": "Fit",
-      "default": "cover",
-      "type": "string",
-      "enum": [
-        "cover",
-        "contain"
-      ]
-    },
-    "fillScale": {
-      "title": "Scale",
-      "default": 100,
-      "type": "number",
-      "minimum": 10,
-      "maximum": 1000,
-      "multipleOf": 0.1
-    },
-    "fillX": {
-      "title": "Offset X",
-      "default": 0,
-      "type": "number",
-      "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
-    },
-    "fillY": {
-      "title": "Offset Y",
-      "default": 0,
-      "type": "number",
-      "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
-    },
-    "strokeWidth": {
-      "title": "Thickness",
-      "default": 0,
-      "type": "number",
-      "minimum": 0,
-      "maximum": 200,
-      "multipleOf": 1
-    },
-    "strokeColor": {
-      "title": "Color",
-      "default": "#1c2535",
-      "type": "string",
-      "minLength": 1
-    },
-    "strokeDash": {
-      "title": "Style",
-      "default": "solid",
-      "type": "string",
-      "enum": [
-        "solid",
-        "dashed",
-        "dotted"
-      ]
-    },
-    "rotation": {
-      "title": "Angle",
-      "default": 0,
-      "type": "number",
-      "minimum": -180,
-      "maximum": 180
-    },
-    "width": {
-      "title": "Width",
-      "default": 512,
-      "type": "number",
-      "minimum": 1,
-      "maximum": 8000,
-      "multipleOf": 1
-    },
-    "height": {
-      "title": "Height",
-      "default": 512,
-      "type": "number",
-      "minimum": 1,
-      "maximum": 8000,
-      "multipleOf": 1
-    },
-    "scale": {
-      "title": "Scale",
-      "default": 100,
-      "type": "number",
-      "minimum": 1,
-      "maximum": 400,
-      "multipleOf": 1
-    },
-    "relativeWidth": {
-      "title": "Relative width",
-      "default": 100,
-      "type": "number",
-      "minimum": 1,
-      "maximum": 100,
-      "multipleOf": 1
-    },
-    "offsetX": {
-      "title": "Offset X",
-      "default": 0,
-      "type": "number",
-      "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 1
-    },
-    "offsetY": {
-      "title": "Offset Y",
-      "default": 0,
-      "type": "number",
-      "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 1
-    },
     "cornerRadius": {
       "title": "Roundness",
       "default": 0,
@@ -558,6 +380,175 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "minimum": 5,
       "maximum": 95,
       "multipleOf": 1
+    },
+    "width": {
+      "title": "Size",
+      "default": 512,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 8000
+    },
+    "height": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 8000,
+      "default": 512
+    },
+    "scale": {
+      "title": "Scale",
+      "default": 100,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 400,
+      "multipleOf": 1
+    },
+    "relativeWidth": {
+      "title": "Relative width",
+      "default": 100,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "offsetX": {
+      "title": "Offset",
+      "default": 0,
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+    },
+    "offsetY": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    },
+    "rotation": {
+      "title": "Angle",
+      "default": 0,
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "color": {
+      "title": "Color",
+      "default": "#4c9caf",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "stops"
+          ],
+          "properties": {
+            "stops": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "color",
+                  "at"
+                ],
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "at": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              },
+              "minItems": 2
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "radial"
+              ]
+            },
+            "angle": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "innerFill": {
+      "title": "Inner filling",
+      "default": 100,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "strokeWidth": {
+      "title": "Thickness",
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200,
+      "multipleOf": 1
+    },
+    "strokeColor": {
+      "title": "Color",
+      "default": "#1c2535",
+      "type": "string",
+      "minLength": 1
+    },
+    "strokeDash": {
+      "title": "Style",
+      "default": "solid",
+      "type": "string",
+      "enum": [
+        "solid",
+        "dashed",
+        "dotted"
+      ]
+    },
+    "backgroundOpacity": {
+      "title": "Opacity",
+      "default": 100,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 1
+    },
+    "fillFit": {
+      "title": "Fit",
+      "default": "cover",
+      "type": "string",
+      "enum": [
+        "cover",
+        "contain"
+      ]
+    },
+    "fillScale": {
+      "title": "Scale",
+      "default": 100,
+      "type": "number",
+      "minimum": 10,
+      "maximum": 1000,
+      "multipleOf": 0.1
+    },
+    "fillX": {
+      "title": "Offset",
+      "default": 0,
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+    },
+    "fillY": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
     }
   }
 }

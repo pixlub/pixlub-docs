@@ -41,6 +41,8 @@ Le [graphe d'image](https://pixlub.com/fr/image/graph) est l'éditeur le plus co
 | Image | Une image en couleur, avec transparence. |
 | Canal | Une image en niveaux de gris : un canal R, G, B ou A, un masque. |
 | Nombre | Une valeur, issue des modules **Valeurs** (taille d'image, addition…). |
+| Vector2D | Deux nombres réunis, X et Y : une position, un décalage, une taille. |
+| Vector3D | Trois nombres réunis, X, Y et Z, pour les réglages 3D. |
 | Couleur | Une couleur unie. |
 | Palette | Une liste de couleurs. |
 | Batch | Un lot d'images traitées ensemble. |

@@ -20,8 +20,8 @@ Desplaza la textura en X y en Y, en % de la imagen
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **X**<br />Desplazamiento horizontal de la textura, en % del ancho |
-| `y` | `number` | `0` | mín. -100 % · máx. 100 % · paso de 0.1 | **Y**<br />Desplazamiento vertical de la textura, en % del alto |
+| `x` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Desplazamiento : X**<br />Desliza la textura.<br />*Vector* : Eje de un vector, con `y`. |
+| `y` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 100 % | **Desplazamiento : Y**<br />*Vector* : Eje de un vector, con `x`. |
 
 ### Tamaño
 
@@ -175,20 +175,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Offset",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "frameMethod": {
       "title": "Method",

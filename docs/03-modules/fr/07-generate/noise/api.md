@@ -20,7 +20,7 @@ Génère un bruit procédural (Perlin, simplex, aléatoire, Voronoï, pastilles,
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `type` | `string` | `"perlin"` | `perlin` Perlin<br />`simplex` Simplex<br />`random` Aléatoire<br />`voronoi` Voronoï<br />`spots` Pastilles<br />`cubist` Cubiste<br />`shard` Éclats | **Type** |
+| `type` | `string` | `"perlin"` | `perlin` Perlin<br />`simplex` Simplex<br />`random` Aléatoire<br />`voronoi` Voronoï<br />`spots` Pastilles<br />`cubist` Cubiste<br />`shard` Éclats | **Type**<br />Famille du motif de bruit. |
 
 ### Perlin
 
@@ -95,8 +95,8 @@ Génère un bruit procédural (Perlin, simplex, aléatoire, Voronoï, pastilles,
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `posX` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **X**<br />Déplace le bruit horizontalement sans changer sa forme, en % de la largeur : sert à recadrer sur une zone qui plaît. |
-| `posY` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **Y**<br />Déplace le bruit verticalement sans changer sa forme, en % de la hauteur. |
+| `posX` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Position : X**<br />Déplace le bruit sans changer sa forme.<br />*Vecteur* : Axe d'un vecteur, avec `posY`. |
+| `posY` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Position : Y**<br />*Vecteur* : Axe d'un vecteur, avec `posX`. |
 | `rotation` | `number` | `0` | min -180 ° · max 180 ° · pas de 1 | **Rotation**<br />Fait pivoter le motif dans l'image. |
 | `scale` | `number` | `64` | min 1 px · max 1024 px · pas de 1 | **Échelle**<br />Taille du bruit en pixels. |
 | `tileOverlap` | `number` | `0` | min 0 % · max 50 % | **Recouvrement (tuilage)**<br />Fond le bord droit avec la gauche (et le bas avec le haut) sur cette largeur, pour que l'image se répète sans couture visible. |
@@ -105,8 +105,8 @@ Génère un bruit procédural (Perlin, simplex, aléatoire, Voronoï, pastilles,
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `width` | `number` | `512` | min 1 px · max 8000 px · pas de 1 | **Largeur**<br />Largeur de l'image générée. Ignorée si une image est reliée à l'entrée de fusion. |
-| `height` | `number` | `512` | min 1 px · max 8000 px · pas de 1 | **Hauteur**<br />Hauteur de l'image générée. Ignorée si une image est reliée à l'entrée de fusion. |
+| `width` | `number`<br />*Vecteur* | `512` | min 1 px · max 8000 px | **Taille : L**<br />Taille de l'image générée.<br />*Vecteur* : Axe d'un vecteur, avec `height`. |
+| `height` | `number`<br />*Vecteur* | `512` | min 1 px · max 8000 px | **Taille : H**<br />*Vecteur* : Axe d'un vecteur, avec `width`. |
 
 ### Post-traitement
 
@@ -506,20 +506,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "minimum": 0
     },
     "posX": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "posY": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "rotation": {
       "title": "Rotation",
@@ -545,20 +542,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "maximum": 50
     },
     "width": {
-      "title": "Width",
+      "title": "Size",
       "default": 512,
       "type": "number",
       "minimum": 1,
-      "maximum": 8000,
-      "multipleOf": 1
+      "maximum": 8000
     },
     "height": {
-      "title": "Height",
-      "default": 512,
       "type": "number",
       "minimum": 1,
       "maximum": 8000,
-      "multipleOf": 1
+      "default": 512
     },
     "autoLevel": {
       "title": "Auto level",

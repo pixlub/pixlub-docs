@@ -20,8 +20,8 @@ Inclina la imagen (cizallamiento horizontal y vertical)
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `skewX` | `number` | `0` | mín. -80 ° · máx. 80 ° · paso de 1 | **Horizontal**<br />Ángulo de inclinación horizontal |
-| `skewY` | `number` | `0` | mín. -80 ° · máx. 80 ° · paso de 1 | **Vertical**<br />Ángulo de inclinación vertical |
+| `skewX` | `number`<br />*Vector* | `0` | mín. -80 ° · máx. 80 ° | **Inclinación : X**<br />Inclina la imagen en cada eje.<br />*Vector* : Eje de un vector, con `skewY`. |
+| `skewY` | `number`<br />*Vector* | `0` | mín. -80 ° · máx. 80 ° | **Inclinación : Y**<br />*Vector* : Eje de un vector, con `skewX`. |
 
 ### Tamaño
 
@@ -175,20 +175,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
   "additionalProperties": false,
   "properties": {
     "skewX": {
-      "title": "Horizontal",
+      "title": "Tilt",
       "default": 0,
       "type": "number",
       "minimum": -80,
-      "maximum": 80,
-      "multipleOf": 1
+      "maximum": 80
     },
     "skewY": {
-      "title": "Vertical",
-      "default": 0,
       "type": "number",
       "minimum": -80,
       "maximum": 80,
-      "multipleOf": 1
+      "default": 0
     },
     "frameMethod": {
       "title": "Method",

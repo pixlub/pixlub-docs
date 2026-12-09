@@ -20,8 +20,8 @@ Décale l'image : vérifier et fabriquer des textures tileables
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `offsetX` | `number` | `50` | min 0 % · max 100 % | **Décalage X**<br />Décalage horizontal de l'image |
-| `offsetY` | `number` | `50` | min 0 % · max 100 % | **Décalage Y**<br />Décalage vertical de l'image |
+| `offsetX` | `number`<br />*Vecteur* | `50` | min 0 % · max 100 % | **Décalage : X**<br />Décale l'image répétée.<br />*Vecteur* : Axe d'un vecteur, avec `offsetY`. |
+| `offsetY` | `number`<br />*Vecteur* | `50` | min 0 % · max 100 % | **Décalage : Y**<br />*Vecteur* : Axe d'un vecteur, avec `offsetX`. |
 
 ### Taille
 
@@ -175,18 +175,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
   "additionalProperties": false,
   "properties": {
     "offsetX": {
-      "title": "Offset X",
+      "title": "Offset",
       "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100
     },
     "offsetY": {
-      "title": "Offset Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100
+      "maximum": 100,
+      "default": 50
     },
     "frameMethod": {
       "title": "Method",

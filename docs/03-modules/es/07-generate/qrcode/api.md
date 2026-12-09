@@ -71,8 +71,8 @@ Genera un código QR legible por cualquier lector (enlace, wifi, contacto…), c
 | --- | --- | --- | --- | --- |
 | `qrSize` | `number` | `85` | mín. 20 % · máx. 150 % · paso de 1 | **Tamaño del código QR**<br />Proporción del mayor cuadrado que cabe en la forma; los módulos del motivo la siguen.<br />*Se aplica cuando `mode` = `shape` (En una forma).* |
 | `cellSize` | `number` | `12` | mín. 3 px · máx. 64 px · paso de 1 | **Tamaño de los módulos**<br />Lado de un módulo en píxeles de la imagen: fija la finura del motivo y el tamaño del código QR.<br />*Se aplica cuando `mode` = `image` (En una imagen).* |
-| `qrX` | `number` | `50` | mín. 0 % · máx. 100 % · paso de 0.1 | **Posición X**<br />En una imagen: centro del código QR, como proporción del ancho. En una forma: desplazamiento desde su posición automática (50 % = en el centro de la forma). Siempre se ajusta a la cuadrícula. |
-| `qrY` | `number` | `50` | mín. 0 % · máx. 100 % · paso de 0.1 | **Posición Y**<br />Como la posición X, a lo alto. |
+| `qrX` | `number`<br />*Vector* | `50` | mín. 0 % · máx. 100 % | **Posición : X**<br />Coloca el código QR.<br />*Vector* : Eje de un vector, con `qrY`. |
+| `qrY` | `number`<br />*Vector* | `50` | mín. 0 % · máx. 100 % | **Posición : Y**<br />*Vector* : Eje de un vector, con `qrX`. |
 | `halo` | `number` | `0` | mín. 0 · máx. 6 · paso de 1 | **Halo**<br />Módulos claros alrededor del código QR. A 0, el código QR se funde en el motivo sin borde. |
 | `seed` | `number` | `1` | mín. 0 · máx. 9999 | **Variante**<br />Cambia la tirada del motivo.<br />*Se aplica cuando `mode` = `shape` (En una forma), o `mode` = `image` (En una imagen) y `convert` = `qr` (Motivo QR).* |
 | `finderGuard` | `boolean` | `true` |  | **Despejar los ojos**<br />Un ribete claro de un módulo alrededor de los tres ojos, del lado de la imagen: es lo que necesitan los lectores para encontrar el código; el resto del borde sigue fundido. |
@@ -513,20 +513,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "multipleOf": 1
     },
     "qrX": {
-      "title": "Position X",
+      "title": "Position",
       "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "qrY": {
-      "title": "Position Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 50
     },
     "halo": {
       "title": "Halo",

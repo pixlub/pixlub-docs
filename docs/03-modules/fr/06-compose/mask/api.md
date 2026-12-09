@@ -24,8 +24,8 @@ Module l'opacité d'une image par la luminance (ou l'alpha) d'un masque
 | `source` | `string` | `"luminance"` | `luminance` Luminance : Utiliser la luminance du masque.<br />`alpha` Alpha : Utiliser l'alpha du masque. | **Canal du masque**<br />Canal du masque utilisé pour moduler l'opacité de l'image. |
 | `fit` | `string` | `"native"` | `native` Native (taille réelle)<br />`contain` Contenir (ratio préservé) : Ajuste le masque pour qu'il tienne dans l'image.<br />`cover` Couvrir (ratio préservé) : Ajuste le masque pour qu'il couvre toute l'image.<br />`stretch` Étirer (déforme) : Étire le masque pour remplir l'espace disponible. | **Ajustement**<br />Ajustement du masque sur l'image. |
 | `anchor` | `string`<br />*Ancrage* | `"center"` | [grille ci-dessous](#anchor-anchor) | **Position**<br />Position du masque sur l'image.<br />*Ancrage* : Point d'une grille 3 × 3, du coin haut gauche au coin bas droit. |
-| `offsetX` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **X**<br />Décalage horizontal du masque, en % de la largeur de l'image. |
-| `offsetY` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **Y**<br />Décalage vertical du masque, en % de la hauteur de l'image. |
+| `offsetX` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : X**<br />Décale le masque.<br />*Vecteur* : Axe d'un vecteur, avec `offsetY`. |
+| `offsetY` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Décalage : Y**<br />*Vecteur* : Axe d'un vecteur, avec `offsetX`. |
 | `invert` | `boolean` | `false` |  | **Inverser le masque**<br />Inverser le masque. |
 
 <a name="anchor-anchor"></a>
@@ -219,20 +219,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       ]
     },
     "offsetX": {
-      "title": "X",
+      "title": "Offset",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "offsetY": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "invert": {
       "title": "Invert the mask",

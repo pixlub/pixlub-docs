@@ -21,8 +21,8 @@ Rebuilds the object's 3D relief via AI (our services), then drapes the image you
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `anchorX` | `number` | `50` | min 0 % · max 100 % · step 0.1 | **X**<br />Horizontal position of the image on the object's surface. |
-| `anchorY` | `number` | `50` | min 0 % · max 100 % · step 0.1 | **Y**<br />Vertical position of the image on the object's surface. |
+| `anchorX` | `number`<br />*Vector* | `50` | min 0 % · max 100 % | **Position : X**<br />Places the image on the object.<br />*Vector* : Axis of a vector, with `anchorY`. |
+| `anchorY` | `number`<br />*Vector* | `50` | min 0 % · max 100 % | **Position : Y**<br />*Vector* : Axis of a vector, with `anchorX`. |
 | `size` | `number` | `40` | min 1 % · max 150 % · step 0.1 | **Size**<br />Size of the placed image, as a percentage of the object's width. |
 | `rotation` | `number` | `0` | min -180 ° · max 180 ° · step 1 | **Rotation**<br />Rotation of the placed image, in degrees. |
 | `reliefDepth` | `number` | `100` | min 0 % · max 300 % · step 1 | **Relief depth**<br />Deepens or flattens the rebuilt shape. |
@@ -257,20 +257,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
   "additionalProperties": false,
   "properties": {
     "anchorX": {
-      "title": "X",
+      "title": "Position",
       "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "anchorY": {
-      "title": "Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 50
     },
     "size": {
       "title": "Size",

@@ -21,7 +21,7 @@ Reduces the number of levels per channel (stylized flats, cel shading)
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
 | `levels` | `number` | `4` | min 2 · max 256 · step 1 | **Levels**<br />Number of steps kept per channel. 2 leaves only black and full, 256 keeps the picture as it is. |
-| `applyToAlpha` | `boolean` | `false` |  | **Apply to transparency** |
+| `applyToAlpha` | `boolean` | `false` |  | **Apply to transparency**<br />Also processes transparency. |
 
 ### Blending
 

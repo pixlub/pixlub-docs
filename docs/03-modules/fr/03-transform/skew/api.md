@@ -20,8 +20,8 @@ Incline l'image (cisaillement horizontal et vertical)
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `skewX` | `number` | `0` | min -80 ° · max 80 ° · pas de 1 | **Horizontale**<br />Angle d'inclinaison horizontal |
-| `skewY` | `number` | `0` | min -80 ° · max 80 ° · pas de 1 | **Verticale**<br />Angle d'inclinaison vertical |
+| `skewX` | `number`<br />*Vecteur* | `0` | min -80 ° · max 80 ° | **Inclinaison : X**<br />Penche l'image sur chaque axe.<br />*Vecteur* : Axe d'un vecteur, avec `skewY`. |
+| `skewY` | `number`<br />*Vecteur* | `0` | min -80 ° · max 80 ° | **Inclinaison : Y**<br />*Vecteur* : Axe d'un vecteur, avec `skewX`. |
 
 ### Taille
 
@@ -175,20 +175,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
   "additionalProperties": false,
   "properties": {
     "skewX": {
-      "title": "Horizontal",
+      "title": "Tilt",
       "default": 0,
       "type": "number",
       "minimum": -80,
-      "maximum": 80,
-      "multipleOf": 1
+      "maximum": 80
     },
     "skewY": {
-      "title": "Vertical",
-      "default": 0,
       "type": "number",
       "minimum": -80,
       "maximum": 80,
-      "multipleOf": 1
+      "default": 0
     },
     "frameMethod": {
       "title": "Method",

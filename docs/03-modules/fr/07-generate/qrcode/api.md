@@ -71,8 +71,8 @@ Génère un QR code lisible par tout lecteur (lien, Wi-Fi, contact…), stylé, 
 | --- | --- | --- | --- | --- |
 | `qrSize` | `number` | `85` | min 20 % · max 150 % · pas de 1 | **Taille du QR code**<br />Part du plus grand carré tenu dans la forme ; les modules du motif suivent.<br />*Pris en compte quand `mode` = `shape` (Dans une forme).* |
 | `cellSize` | `number` | `12` | min 3 px · max 64 px · pas de 1 | **Taille des modules**<br />Côté d'un module en pixels de l'image : fixe la finesse du motif et la taille du QR code.<br />*Pris en compte quand `mode` = `image` (Dans une image).* |
-| `qrX` | `number` | `50` | min 0 % · max 100 % · pas de 0.1 | **Position X**<br />Dans une image : centre du QR code, en part de la largeur. Dans une forme : décalage depuis sa place automatique (50 % = au milieu de la forme). Il s'aligne toujours sur la grille. |
-| `qrY` | `number` | `50` | min 0 % · max 100 % · pas de 0.1 | **Position Y**<br />Comme la position X, sur la hauteur. |
+| `qrX` | `number`<br />*Vecteur* | `50` | min 0 % · max 100 % | **Position : X**<br />Place le QR code.<br />*Vecteur* : Axe d'un vecteur, avec `qrY`. |
+| `qrY` | `number`<br />*Vecteur* | `50` | min 0 % · max 100 % | **Position : Y**<br />*Vecteur* : Axe d'un vecteur, avec `qrX`. |
 | `halo` | `number` | `0` | min 0 · max 6 · pas de 1 | **Halo**<br />Modules clairs autour du QR code. À 0, le QR code se fond dans le motif sans bord. |
 | `seed` | `number` | `1` | min 0 · max 9999 | **Variante**<br />Change le tirage du motif.<br />*Pris en compte quand `mode` = `shape` (Dans une forme), ou `mode` = `image` (Dans une image) et `convert` = `qr` (Motif QR).* |
 | `finderGuard` | `boolean` | `true` |  | **Dégager les yeux**<br />Un liseré clair d'un module autour des trois yeux, côté image : c'est ce dont les lecteurs ont besoin pour trouver le code, le reste du bord reste fondu. |
@@ -513,20 +513,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "multipleOf": 1
     },
     "qrX": {
-      "title": "Position X",
+      "title": "Position",
       "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "qrY": {
-      "title": "Position Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 50
     },
     "halo": {
       "title": "Halo",

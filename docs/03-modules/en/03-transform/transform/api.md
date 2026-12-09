@@ -20,21 +20,16 @@ Moves, rotates, scales, mirrors and fades the image in one go
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **X**<br />Horizontal offset, in % of the width. |
-| `y` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **Y**<br />Vertical offset, in % of the height. |
+| `x` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Position : X**<br />Moves the image.<br />*Vector* : Axis of a vector, with `y`. |
+| `y` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Position : Y**<br />*Vector* : Axis of a vector, with `x`. |
 
 ### Scale
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
 | `scale` | `number` | `100` | min 0 % · max 400 % · step 0.1 | **Scale**<br />Image scale, on both axes. |
-
-#### Non-uniform scale
-
-| Setting | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `scaleX` | `number` | `100` | min 0 % · max 400 % · step 0.1 | **X**<br />Horizontal scale, on top of the overall scale. |
-| `scaleY` | `number` | `100` | min 0 % · max 400 % · step 0.1 | **Y**<br />Vertical scale, on top of the overall scale. |
+| `scaleX` | `number`<br />*Vector* | `100` | min 0 % · max 400 % | **Non-uniform scale : W**<br />Stretches width and height.<br />*Vector* : Axis of a vector, with `scaleY`. |
+| `scaleY` | `number`<br />*Vector* | `100` | min 0 % · max 400 % | **Non-uniform scale : H**<br />*Vector* : Axis of a vector, with `scaleX`. |
 
 ### Rotation
 
@@ -222,20 +217,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "scale": {
       "title": "Scale",
@@ -246,20 +238,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "multipleOf": 0.1
     },
     "scaleX": {
-      "title": "X",
+      "title": "Non-uniform scale",
       "default": 100,
       "type": "number",
       "minimum": 0,
-      "maximum": 400,
-      "multipleOf": 0.1
+      "maximum": 400
     },
     "scaleY": {
-      "title": "Y",
-      "default": 100,
       "type": "number",
       "minimum": 0,
       "maximum": 400,
-      "multipleOf": 0.1
+      "default": 100
     },
     "rotation": {
       "title": "Rotation",

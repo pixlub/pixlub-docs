@@ -20,8 +20,8 @@ Desplaza la imagen con envoltura: comprobar y crear texturas repetibles
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `offsetX` | `number` | `50` | mín. 0 % · máx. 100 % | **Desplazamiento X**<br />Desplazamiento horizontal de la imagen |
-| `offsetY` | `number` | `50` | mín. 0 % · máx. 100 % | **Desplazamiento Y**<br />Desplazamiento vertical de la imagen |
+| `offsetX` | `number`<br />*Vector* | `50` | mín. 0 % · máx. 100 % | **Desplazamiento : X**<br />Desplaza la imagen repetida.<br />*Vector* : Eje de un vector, con `offsetY`. |
+| `offsetY` | `number`<br />*Vector* | `50` | mín. 0 % · máx. 100 % | **Desplazamiento : Y**<br />*Vector* : Eje de un vector, con `offsetX`. |
 
 ### Tamaño
 
@@ -175,18 +175,17 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
   "additionalProperties": false,
   "properties": {
     "offsetX": {
-      "title": "Offset X",
+      "title": "Offset",
       "default": 50,
       "type": "number",
       "minimum": 0,
       "maximum": 100
     },
     "offsetY": {
-      "title": "Offset Y",
-      "default": 50,
       "type": "number",
       "minimum": 0,
-      "maximum": 100
+      "maximum": 100,
+      "default": 50
     },
     "frameMethod": {
       "title": "Method",

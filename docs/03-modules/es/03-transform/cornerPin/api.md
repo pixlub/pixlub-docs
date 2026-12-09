@@ -20,14 +20,14 @@ Mueve libremente las cuatro esquinas de la imagen para ponerla en perspectiva
 
 | Ajuste | Tipo | Por defecto | Valores permitidos | Descripción |
 | --- | --- | --- | --- | --- |
-| `tlX` | `number`<br />*Par* | `0` |  | **Arriba a la izquierda : X**<br />*Par* : Número que va emparejado con `tlY`. |
-| `tlY` | `number`<br />*Par* | `0` |  | **Arriba a la izquierda : Y**<br />*Par* : Número que va emparejado con `tlX`. |
-| `trX` | `number`<br />*Par* | `100` |  | **Arriba a la derecha : X**<br />*Par* : Número que va emparejado con `trY`. |
-| `trY` | `number`<br />*Par* | `0` |  | **Arriba a la derecha : Y**<br />*Par* : Número que va emparejado con `trX`. |
-| `brX` | `number`<br />*Par* | `100` |  | **Abajo a la derecha : X**<br />*Par* : Número que va emparejado con `brY`. |
-| `brY` | `number`<br />*Par* | `100` |  | **Abajo a la derecha : Y**<br />*Par* : Número que va emparejado con `brX`. |
-| `blX` | `number`<br />*Par* | `0` |  | **Abajo a la izquierda : X**<br />*Par* : Número que va emparejado con `blY`. |
-| `blY` | `number`<br />*Par* | `100` |  | **Abajo a la izquierda : Y**<br />*Par* : Número que va emparejado con `blX`. |
+| `tlX` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 200 % | **Arriba a la izquierda : X**<br />Posición de la esquina superior izquierda.<br />*Vector* : Eje de un vector, con `tlY`. |
+| `tlY` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 200 % | **Arriba a la izquierda : Y**<br />*Vector* : Eje de un vector, con `tlX`. |
+| `trX` | `number`<br />*Vector* | `100` | mín. -100 % · máx. 200 % | **Arriba a la derecha : X**<br />Posición de la esquina superior derecha.<br />*Vector* : Eje de un vector, con `trY`. |
+| `trY` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 200 % | **Arriba a la derecha : Y**<br />*Vector* : Eje de un vector, con `trX`. |
+| `brX` | `number`<br />*Vector* | `100` | mín. -100 % · máx. 200 % | **Abajo a la derecha : X**<br />Posición de la esquina inferior derecha.<br />*Vector* : Eje de un vector, con `brY`. |
+| `brY` | `number`<br />*Vector* | `100` | mín. -100 % · máx. 200 % | **Abajo a la derecha : Y**<br />*Vector* : Eje de un vector, con `brX`. |
+| `blX` | `number`<br />*Vector* | `0` | mín. -100 % · máx. 200 % | **Abajo a la izquierda : X**<br />Posición de la esquina inferior izquierda.<br />*Vector* : Eje de un vector, con `blY`. |
+| `blY` | `number`<br />*Vector* | `100` | mín. -100 % · máx. 200 % | **Abajo a la izquierda : Y**<br />*Vector* : Eje de un vector, con `blX`. |
 
 ### Marco
 
@@ -186,6 +186,58 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "tlX": {
+      "title": "Top left",
+      "default": 0,
+      "type": "number",
+      "minimum": -100,
+      "maximum": 200
+    },
+    "tlY": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 200,
+      "default": 0
+    },
+    "trX": {
+      "title": "Top right",
+      "default": 100,
+      "type": "number",
+      "minimum": -100,
+      "maximum": 200
+    },
+    "trY": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 200,
+      "default": 0
+    },
+    "brX": {
+      "title": "Bottom right",
+      "default": 100,
+      "type": "number",
+      "minimum": -100,
+      "maximum": 200
+    },
+    "brY": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 200,
+      "default": 100
+    },
+    "blX": {
+      "title": "Bottom left",
+      "default": 0,
+      "type": "number",
+      "minimum": -100,
+      "maximum": 200
+    },
+    "blY": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 200,
+      "default": 100
+    },
     "frame": {
       "title": "Image size",
       "default": "fit",
@@ -243,38 +295,6 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
         "bottom",
         "bottom-right"
       ]
-    },
-    "tlX": {
-      "type": "number",
-      "default": 0
-    },
-    "tlY": {
-      "type": "number",
-      "default": 0
-    },
-    "trX": {
-      "type": "number",
-      "default": 100
-    },
-    "trY": {
-      "type": "number",
-      "default": 0
-    },
-    "brX": {
-      "type": "number",
-      "default": 100
-    },
-    "brY": {
-      "type": "number",
-      "default": 100
-    },
-    "blX": {
-      "type": "number",
-      "default": 0
-    },
-    "blY": {
-      "type": "number",
-      "default": 100
     }
   }
 }

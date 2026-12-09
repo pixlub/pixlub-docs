@@ -20,7 +20,7 @@ Generates procedural noise (Perlin, simplex, random, Voronoi, spots, cubist, sha
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `type` | `string` | `"perlin"` | `perlin` Perlin<br />`simplex` Simplex<br />`random` Random<br />`voronoi` Voronoi<br />`spots` Spots<br />`cubist` Cubist<br />`shard` Shards | **Type** |
+| `type` | `string` | `"perlin"` | `perlin` Perlin<br />`simplex` Simplex<br />`random` Random<br />`voronoi` Voronoi<br />`spots` Spots<br />`cubist` Cubist<br />`shard` Shards | **Type**<br />Family of the noise pattern. |
 
 ### Perlin
 
@@ -95,8 +95,8 @@ Generates procedural noise (Perlin, simplex, random, Voronoi, spots, cubist, sha
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `posX` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **X**<br />Shifts the noise horizontally without changing its shape, in % of the width: useful to frame a region you like. |
-| `posY` | `number` | `0` | min -100 % · max 100 % · step 0.1 | **Y**<br />Shifts the noise vertically without changing its shape, in % of the height. |
+| `posX` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Position : X**<br />Moves the noise without reshaping it.<br />*Vector* : Axis of a vector, with `posY`. |
+| `posY` | `number`<br />*Vector* | `0` | min -100 % · max 100 % | **Position : Y**<br />*Vector* : Axis of a vector, with `posX`. |
 | `rotation` | `number` | `0` | min -180 ° · max 180 ° · step 1 | **Rotation**<br />Rotates the pattern inside the image. |
 | `scale` | `number` | `64` | min 1 px · max 1024 px · step 1 | **Scale**<br />Size of the noise in pixels. |
 | `tileOverlap` | `number` | `0` | min 0 % · max 50 % | **Tiling overlap**<br />Blends the right edge into the left (and bottom into top) over this width, so the image repeats without a visible seam. |
@@ -105,8 +105,8 @@ Generates procedural noise (Perlin, simplex, random, Voronoi, spots, cubist, sha
 
 | Setting | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
-| `width` | `number` | `512` | min 1 px · max 8000 px · step 1 | **Width**<br />Width of the generated image. Ignored when an image is connected to the blending input. |
-| `height` | `number` | `512` | min 1 px · max 8000 px · step 1 | **Height**<br />Height of the generated image. Ignored when an image is connected to the blending input. |
+| `width` | `number`<br />*Vector* | `512` | min 1 px · max 8000 px | **Size : W**<br />Size of the generated image.<br />*Vector* : Axis of a vector, with `height`. |
+| `height` | `number`<br />*Vector* | `512` | min 1 px · max 8000 px | **Size : H**<br />*Vector* : Axis of a vector, with `width`. |
 
 ### Post-processing
 
@@ -506,20 +506,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "minimum": 0
     },
     "posX": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "posY": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "rotation": {
       "title": "Rotation",
@@ -545,20 +542,17 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "maximum": 50
     },
     "width": {
-      "title": "Width",
+      "title": "Size",
       "default": 512,
       "type": "number",
       "minimum": 1,
-      "maximum": 8000,
-      "multipleOf": 1
+      "maximum": 8000
     },
     "height": {
-      "title": "Height",
-      "default": 512,
       "type": "number",
       "minimum": 1,
       "maximum": 8000,
-      "multipleOf": 1
+      "default": 512
     },
     "autoLevel": {
       "title": "Auto level",

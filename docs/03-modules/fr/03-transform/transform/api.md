@@ -20,21 +20,16 @@ Déplace, tourne, met à l'échelle, retourne et estompe l'image en une fois
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `x` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **X**<br />Décalage horizontal, en % de la largeur. |
-| `y` | `number` | `0` | min -100 % · max 100 % · pas de 0.1 | **Y**<br />Décalage vertical, en % de la hauteur. |
+| `x` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Position : X**<br />Déplace l'image.<br />*Vecteur* : Axe d'un vecteur, avec `y`. |
+| `y` | `number`<br />*Vecteur* | `0` | min -100 % · max 100 % | **Position : Y**<br />*Vecteur* : Axe d'un vecteur, avec `x`. |
 
 ### Échelle
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
 | `scale` | `number` | `100` | min 0 % · max 400 % · pas de 0.1 | **Échelle**<br />Échelle de l'image, sur les deux axes. |
-
-#### Échelle non uniforme
-
-| Réglage | Type | Par défaut | Valeurs permises | Description |
-| --- | --- | --- | --- | --- |
-| `scaleX` | `number` | `100` | min 0 % · max 400 % · pas de 0.1 | **X**<br />Échelle horizontale, en plus de l'échelle générale. |
-| `scaleY` | `number` | `100` | min 0 % · max 400 % · pas de 0.1 | **Y**<br />Échelle verticale, en plus de l'échelle générale. |
+| `scaleX` | `number`<br />*Vecteur* | `100` | min 0 % · max 400 % | **Échelle non uniforme : L**<br />Étire en largeur et en hauteur.<br />*Vecteur* : Axe d'un vecteur, avec `scaleY`. |
+| `scaleY` | `number`<br />*Vecteur* | `100` | min 0 % · max 400 % | **Échelle non uniforme : H**<br />*Vecteur* : Axe d'un vecteur, avec `scaleX`. |
 
 ### Rotation
 
@@ -222,20 +217,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
   "additionalProperties": false,
   "properties": {
     "x": {
-      "title": "X",
+      "title": "Position",
       "default": 0,
       "type": "number",
       "minimum": -100,
-      "maximum": 100,
-      "multipleOf": 0.1
+      "maximum": 100
     },
     "y": {
-      "title": "Y",
-      "default": 0,
       "type": "number",
       "minimum": -100,
       "maximum": 100,
-      "multipleOf": 0.1
+      "default": 0
     },
     "scale": {
       "title": "Scale",
@@ -246,20 +238,17 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "multipleOf": 0.1
     },
     "scaleX": {
-      "title": "X",
+      "title": "Non-uniform scale",
       "default": 100,
       "type": "number",
       "minimum": 0,
-      "maximum": 400,
-      "multipleOf": 0.1
+      "maximum": 400
     },
     "scaleY": {
-      "title": "Y",
-      "default": 100,
       "type": "number",
       "minimum": 0,
       "maximum": 400,
-      "multipleOf": 0.1
+      "default": 100
     },
     "rotation": {
       "title": "Rotation",
