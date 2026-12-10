@@ -53,7 +53,7 @@ Este módulo no tiene entrada: crea la imagen solo a partir de sus ajustes.
 | **Lápiz** | N | Dibujar a mano alzada. Empezar desde el extremo de un trazado elegido lo prolonga; volver al punto de partida lo cierra. |
 | **Segmento**, **Rectángulo**, **Elipse** | L, M, E | Arrastrar. **Mayús**: ángulo en pasos de 15°, cuadrado o círculo. **Alt**: desde el centro. |
 | **Polígono**, **Estrella** | Y, S | Arrastrar desde el centro: tamaño y orientación. |
-| **Tijeras** | C | Hacer clic en un trazado o en un punto: cortarlo en ese lugar. |
+| **Tijeras** | C | Hacer clic en un trazado o en un punto: cortarlo en ese lugar. Arrastrar a través de las formas, de un borde a otro: cortarlas en piezas cerradas, cada una con su contorno (los trazados elegidos o, si no hay, todos los atravesados). |
 
 **Supr** quita los puntos o los trazados elegidos, las flechas los desplazan un píxel (**Mayús**: diez), **Ctrl+D** duplica, **Ctrl+J** une dos trazados o cierra un trazado solo.
 
@@ -63,7 +63,7 @@ Con varios trazados elegidos, **Combinar las formas** los reúne en uno solo: **
 
 ## Capas
 
-El panel **Capas** enumera los trazados, con el superior primero. Arrastre una línea para cambiar el orden, haga clic en el ojo para ocultar y en el candado para bloquear, y haga doble clic en el nombre para cambiarlo. La flecha despliega un trazado para mostrar sus puntos: un clic en un punto lo elige y activa la selección directa. En el editor de imágenes, estas mismas líneas se despliegan bajo la capa de trazados; en la ventana «Dibujar el trazado», salen de un cajón.
+El panel **Capas** enumera los trazados, con el superior primero. Arrastre una línea para cambiar el orden, haga clic en el ojo para ocultar y en el candado para bloquear, y haga doble clic en el nombre para cambiarlo. La flecha despliega un trazado para mostrar sus puntos: un clic en un punto lo elige y activa la selección directa. En el editor de imágenes, cada figura es una capa vectorial propia, cuya línea se despliega en sus puntos; en la ventana «Dibujar el trazado», salen de un cajón.
 
 ## Modo Redondeado
 

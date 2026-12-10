@@ -35,6 +35,7 @@ Génère une forme remplie d'une couleur unie ou d'un dégradé
 | `cornerTR` | `number` |  | min 0 % · max 100 % · pas de 1 | **Haut droit**<br />Arrondi du coin haut droit.<br />*Pris en compte quand `cornerEach` = `true`.* |
 | `cornerBR` | `number` |  | min 0 % · max 100 % · pas de 1 | **Bas droit**<br />Arrondi du coin bas droit.<br />*Pris en compte quand `cornerEach` = `true`.* |
 | `cornerBL` | `number` |  | min 0 % · max 100 % · pas de 1 | **Bas gauche**<br />Arrondi du coin bas gauche.<br />*Pris en compte quand `cornerEach` = `true`.* |
+| `cornerStyle` | `string` |  | `round` Rond<br />`inverse` Rond inversé<br />`chamfer` Droit | **Style des coins**<br />Façon de couper les coins : arrondi, arrondi rentrant, ou pan droit. |
 
 ### Anneau
 
@@ -348,6 +349,15 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "minimum": 0,
       "maximum": 100,
       "multipleOf": 1
+    },
+    "cornerStyle": {
+      "title": "Corner style",
+      "type": "string",
+      "enum": [
+        "round",
+        "inverse",
+        "chamfer"
+      ]
     },
     "ringThickness": {
       "title": "Thickness",

@@ -132,6 +132,7 @@ Les modules marqués **API** s'appellent par l'[API](../../02-api/fr/01-getting-
 | [Bruit](./07-generate/noise/README.md) | Génère un bruit procédural (Perlin, simplex, aléatoire, Voronoï, pastilles, cubiste, éclats) avec post-traitement et fusion | [API](./07-generate/noise/api.md) |
 | [Dessiner un masque](./07-generate/drawShape/README.md) | Dessine des formes précises (courbes) combinées en ajout/soustraction — sortie masque | — |
 | [Solide](./07-generate/solid/README.md) | Génère une forme remplie d'une couleur unie ou d'un dégradé | [API](./07-generate/solid/api.md) |
+| [Forme](./07-generate/shape/README.md) | Forme remplie d'une couleur, d'un dégradé ou d'un média. | — |
 | [Palette](./07-generate/palette/README.md) | Définit une palette de couleurs à réutiliser dans le graphe | — |
 | [Palette depuis dégradé](./07-generate/paletteFromGradient/README.md) | Échantillonne un dégradé en un nombre fixe de couleurs | — |
 | [Palette depuis image](./07-generate/paletteFromImage/README.md) | Extrait les couleurs dominantes d'une image (median cut) | [API](./07-generate/paletteFromImage/api.md) |
@@ -203,7 +204,7 @@ Les modules marqués **API** s'appellent par l'[API](../../02-api/fr/01-getting-
 | [Signer un PDF](./13-document/docSign/README.md) | Pose votre signature, dessinée ou importée, sur les pages choisies. | — |
 | [Images vers PDF](./13-document/docImagesToPdf/README.md) | Assemble des images en un PDF : composez vos pages, une ou plusieurs images chacune, placées où vous voulez. | — |
 | [PDF vers images](./13-document/docPdfToImages/README.md) | Exporte chaque page en PNG, JPEG ou WebP, à la résolution choisie. | — |
-| [PDF vers Word](./13-document/docPdfToWord/README.md) | Reprend les titres, paragraphes et tableaux d’un PDF dans un document Word modifiable. | — |
+| [PDF vers Word](./13-document/docPdfToWord/README.md) | Reproduit la mise en page d’un PDF dans un document Word modifiable : polices, couleurs, colonnes, tableaux et images. | — |
 | [PDF vers Excel](./13-document/docPdfToExcel/README.md) | Range le contenu d’un PDF dans un classeur : les colonnes alignées deviennent des colonnes, les nombres des nombres. | — |
 | [Office vers PDF](./13-document/docOfficeToPdf/README.md) | Convertit un document Word, Excel, PowerPoint ou OpenDocument en PDF. | — |
 | [HTML vers PDF](./13-document/docHtmlToPdf/README.md) | Met en page un fichier HTML et le rend en PDF, texte sélectionnable compris. | — |

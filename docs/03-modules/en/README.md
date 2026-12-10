@@ -132,6 +132,7 @@ Modules marked **API** can be called through the [API](../../02-api/en/01-gettin
 | [Noise](./07-generate/noise/README.md) | Generates procedural noise (Perlin, simplex, random, Voronoi, spots, cubist, shards) with post-processing and blending | [API](./07-generate/noise/api.md) |
 | [Draw a mask](./07-generate/drawShape/README.md) | Draws precise shapes (curves) combined by add/subtract — mask output | — |
 | [Solid](./07-generate/solid/README.md) | Generates a shape filled with a solid color or a gradient | [API](./07-generate/solid/api.md) |
+| [Shape](./07-generate/shape/README.md) | Shape filled with a colour, a gradient or a media. | — |
 | [Palette](./07-generate/palette/README.md) | Defines a color palette to reuse in the graph | — |
 | [Palette from gradient](./07-generate/paletteFromGradient/README.md) | Samples a gradient into a fixed number of colors | — |
 | [Palette from image](./07-generate/paletteFromImage/README.md) | Extracts the dominant colors of an image (median cut) | [API](./07-generate/paletteFromImage/api.md) |
@@ -203,7 +204,7 @@ Modules marked **API** can be called through the [API](../../02-api/en/01-gettin
 | [Sign a PDF](./13-document/docSign/README.md) | Places your signature, drawn or imported, on the pages you choose. | — |
 | [Images to PDF](./13-document/docImagesToPdf/README.md) | Combines images into a PDF: lay out your pages, one or more images each, placed wherever you want. | — |
 | [PDF to images](./13-document/docPdfToImages/README.md) | Exports each page as PNG, JPEG or WebP, at the chosen resolution. | — |
-| [PDF to Word](./13-document/docPdfToWord/README.md) | Carries the headings, paragraphs and tables of a PDF into an editable Word document. | — |
+| [PDF to Word](./13-document/docPdfToWord/README.md) | Reproduces the layout of a PDF in an editable Word document: fonts, colours, columns, tables and images. | — |
 | [PDF to Excel](./13-document/docPdfToExcel/README.md) | Lays out the content of a PDF in a workbook: aligned columns become columns, numbers become numbers. | — |
 | [Office to PDF](./13-document/docOfficeToPdf/README.md) | Converts a Word, Excel, PowerPoint or OpenDocument file to PDF. | — |
 | [HTML to PDF](./13-document/docHtmlToPdf/README.md) | Lays out an HTML file and renders it as a PDF, with selectable text. | — |

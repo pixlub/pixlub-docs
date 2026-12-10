@@ -35,6 +35,7 @@ Generates a shape filled with a solid color or a gradient
 | `cornerTR` | `number` |  | min 0 % · max 100 % · step 1 | **Top right**<br />Rounding of the top-right corner.<br />*Applies when `cornerEach` = `true`.* |
 | `cornerBR` | `number` |  | min 0 % · max 100 % · step 1 | **Bottom right**<br />Rounding of the bottom-right corner.<br />*Applies when `cornerEach` = `true`.* |
 | `cornerBL` | `number` |  | min 0 % · max 100 % · step 1 | **Bottom left**<br />Rounding of the bottom-left corner.<br />*Applies when `cornerEach` = `true`.* |
+| `cornerStyle` | `string` |  | `round` Round<br />`inverse` Inverted round<br />`chamfer` Straight | **Corner style**<br />How the corners are cut: rounded, rounded inwards, or a straight cut. |
 
 ### Ring
 
@@ -348,6 +349,15 @@ The exact JSON Schema of the settings, the one the API uses to validate the para
       "minimum": 0,
       "maximum": 100,
       "multipleOf": 1
+    },
+    "cornerStyle": {
+      "title": "Corner style",
+      "type": "string",
+      "enum": [
+        "round",
+        "inverse",
+        "chamfer"
+      ]
     },
     "ringThickness": {
       "title": "Thickness",

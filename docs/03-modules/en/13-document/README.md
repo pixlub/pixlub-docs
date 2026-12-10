@@ -12,7 +12,7 @@
 | [Sign a PDF](./docSign/README.md) | Places your signature, drawn or imported, on the pages you choose. | — |
 | [Images to PDF](./docImagesToPdf/README.md) | Combines images into a PDF: lay out your pages, one or more images each, placed wherever you want. | — |
 | [PDF to images](./docPdfToImages/README.md) | Exports each page as PNG, JPEG or WebP, at the chosen resolution. | — |
-| [PDF to Word](./docPdfToWord/README.md) | Carries the headings, paragraphs and tables of a PDF into an editable Word document. | — |
+| [PDF to Word](./docPdfToWord/README.md) | Reproduces the layout of a PDF in an editable Word document: fonts, colours, columns, tables and images. | — |
 | [PDF to Excel](./docPdfToExcel/README.md) | Lays out the content of a PDF in a workbook: aligned columns become columns, numbers become numbers. | — |
 | [Office to PDF](./docOfficeToPdf/README.md) | Converts a Word, Excel, PowerPoint or OpenDocument file to PDF. | — |
 | [HTML to PDF](./docHtmlToPdf/README.md) | Lays out an HTML file and renders it as a PDF, with selectable text. | — |

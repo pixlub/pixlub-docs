@@ -35,6 +35,7 @@ Genera una forma rellena de un color sólido o de un degradado
 | `cornerTR` | `number` |  | mín. 0 % · máx. 100 % · paso de 1 | **Arriba derecha**<br />Redondeo de la esquina superior derecha.<br />*Se aplica cuando `cornerEach` = `true`.* |
 | `cornerBR` | `number` |  | mín. 0 % · máx. 100 % · paso de 1 | **Abajo derecha**<br />Redondeo de la esquina inferior derecha.<br />*Se aplica cuando `cornerEach` = `true`.* |
 | `cornerBL` | `number` |  | mín. 0 % · máx. 100 % · paso de 1 | **Abajo izquierda**<br />Redondeo de la esquina inferior izquierda.<br />*Se aplica cuando `cornerEach` = `true`.* |
+| `cornerStyle` | `string` |  | `round` Redondo<br />`inverse` Redondo invertido<br />`chamfer` Recto | **Estilo de las esquinas**<br />Cómo se cortan las esquinas: redondeadas, redondeadas hacia dentro, o un corte recto. |
 
 ### Anillo
 
@@ -348,6 +349,15 @@ El JSON Schema exacto de los ajustes, el que aplica la API para validar el campo
       "minimum": 0,
       "maximum": 100,
       "multipleOf": 1
+    },
+    "cornerStyle": {
+      "title": "Corner style",
+      "type": "string",
+      "enum": [
+        "round",
+        "inverse",
+        "chamfer"
+      ]
     },
     "ringThickness": {
       "title": "Thickness",

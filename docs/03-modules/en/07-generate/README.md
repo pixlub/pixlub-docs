@@ -5,6 +5,7 @@
 | [Noise](./noise/README.md) | Generates procedural noise (Perlin, simplex, random, Voronoi, spots, cubist, shards) with post-processing and blending | [API](./noise/api.md) |
 | [Draw a mask](./drawShape/README.md) | Draws precise shapes (curves) combined by add/subtract — mask output | — |
 | [Solid](./solid/README.md) | Generates a shape filled with a solid color or a gradient | [API](./solid/api.md) |
+| [Shape](./shape/README.md) | Shape filled with a colour, a gradient or a media. | — |
 | [Palette](./palette/README.md) | Defines a color palette to reuse in the graph | — |
 | [Palette from gradient](./paletteFromGradient/README.md) | Samples a gradient into a fixed number of colors | — |
 | [Palette from image](./paletteFromImage/README.md) | Extracts the dominant colors of an image (median cut) | [API](./paletteFromImage/api.md) |

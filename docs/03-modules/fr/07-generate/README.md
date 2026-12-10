@@ -5,6 +5,7 @@
 | [Bruit](./noise/README.md) | Génère un bruit procédural (Perlin, simplex, aléatoire, Voronoï, pastilles, cubiste, éclats) avec post-traitement et fusion | [API](./noise/api.md) |
 | [Dessiner un masque](./drawShape/README.md) | Dessine des formes précises (courbes) combinées en ajout/soustraction — sortie masque | — |
 | [Solide](./solid/README.md) | Génère une forme remplie d'une couleur unie ou d'un dégradé | [API](./solid/api.md) |
+| [Forme](./shape/README.md) | Forme remplie d'une couleur, d'un dégradé ou d'un média. | — |
 | [Palette](./palette/README.md) | Définit une palette de couleurs à réutiliser dans le graphe | — |
 | [Palette depuis dégradé](./paletteFromGradient/README.md) | Échantillonne un dégradé en un nombre fixe de couleurs | — |
 | [Palette depuis image](./paletteFromImage/README.md) | Extrait les couleurs dominantes d'une image (median cut) | [API](./paletteFromImage/api.md) |

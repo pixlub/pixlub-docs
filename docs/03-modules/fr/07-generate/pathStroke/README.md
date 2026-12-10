@@ -53,7 +53,7 @@ Ce module n’a pas d’entrée : il crée l’image à partir de ses seuls rég
 | **Crayon** | N | Dessiner à main levée. Partir du bout d'un tracé choisi le prolonge ; revenir au départ le ferme. |
 | **Segment**, **Rectangle**, **Ellipse** | L, M, E | Glisser. **Maj** : angle par pas de 15°, carré ou cercle. **Alt** : depuis le centre. |
 | **Polygone**, **Étoile** | Y, S | Glisser depuis le centre : taille et orientation. |
-| **Ciseaux** | C | Cliquer sur un tracé ou sur un point : le couper à cet endroit. |
+| **Ciseaux** | C | Cliquer sur un tracé ou sur un point : le couper à cet endroit. Glisser à travers des formes, d'un bord à l'autre : les trancher en morceaux fermés, chacun avec son contour (les tracés choisis, sinon tous ceux traversés). |
 
 **Suppr** retire les points ou les tracés choisis, les flèches les décalent d'un pixel (**Maj** : dix), **Ctrl+D** duplique, **Ctrl+J** joint deux tracés ou ferme un tracé seul.
 
@@ -63,7 +63,7 @@ Avec plusieurs tracés choisis, **Combiner les formes** les réunit en une seule
 
 ## Calques
 
-Le panneau **Calques** liste les tracés, le dessus en premier. Glissez une ligne pour changer l'ordre, cliquez l'œil pour masquer, le cadenas pour verrouiller, double-cliquez le nom pour le changer. La flèche déplie un tracé sur ses points : un clic sur un point le choisit et prend la sélection directe. Dans l'éditeur d'image, ces mêmes lignes se déplient sous le calque de tracés ; dans la fenêtre « Dessiner le tracé », elles sortent d'un tiroir.
+Le panneau **Calques** liste les tracés, le dessus en premier. Glissez une ligne pour changer l'ordre, cliquez l'œil pour masquer, le cadenas pour verrouiller, double-cliquez le nom pour le changer. La flèche déplie un tracé sur ses points : un clic sur un point le choisit et prend la sélection directe. Dans l'éditeur d'image, chaque figure est un calque vecteur à part, dont la ligne se déplie sur ses points ; dans la fenêtre « Dessiner le tracé », elles sortent d'un tiroir.
 
 ## Mode Arrondi
 

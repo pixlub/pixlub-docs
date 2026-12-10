@@ -53,7 +53,7 @@ This module has no input: it creates the image from its settings alone.
 | **Pencil** | N | Draw freehand. Starting from the end of a chosen path extends it; coming back to the start closes it. |
 | **Line**, **Rectangle**, **Ellipse** | L, M, E | Drag. **Shift**: 15° angle steps, square or circle. **Alt**: from the center. |
 | **Polygon**, **Star** | Y, S | Drag from the center: size and orientation. |
-| **Scissors** | C | Click a path or a point: cut it there. |
+| **Scissors** | C | Click a path or a point: cut it there. Drag across shapes, from one edge to the other: slice them into closed pieces, each with its own outline (the selected paths, otherwise every path crossed). |
 
 **Delete** removes the chosen points or paths, the arrows nudge them by one pixel (**Shift**: ten), **Ctrl+D** duplicates, **Ctrl+J** joins two paths or closes a single one.
 
@@ -63,7 +63,7 @@ With several paths chosen, **Combine shapes** merges them into one: **Unite**, *
 
 ## Layers
 
-The **Layers** panel lists the paths, top first. Drag a row to change the order, click the eye to hide, the padlock to lock, double-click the name to change it. The arrow unfolds a path on its points: clicking a point chooses it and takes the direct selection tool. In the image editor, the same rows unfold under the path layer; in the “Draw the path” window, they slide out of a drawer.
+The **Layers** panel lists the paths, top first. Drag a row to change the order, click the eye to hide, the padlock to lock, double-click the name to change it. The arrow unfolds a path on its points: clicking a point chooses it and takes the direct selection tool. In the image editor, each figure is a vector layer of its own, whose row unfolds on its points; in the “Draw the path” window, they slide out of a drawer.
 
 ## Rounded mode
 

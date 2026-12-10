@@ -5,6 +5,7 @@
 | [Ruido](./noise/README.md) | Genera un ruido procedural (Perlin, simplex, aleatorio, Voronoi, puntos, cubista, esquirlas) con posprocesamiento y fusión | [API](./noise/api.md) |
 | [Dibujar una máscara](./drawShape/README.md) | Dibuja formas precisas (curvas) combinadas por suma o resta, con salida en máscara | — |
 | [Sólido](./solid/README.md) | Genera una forma rellena de un color sólido o de un degradado | [API](./solid/api.md) |
+| [Forma](./shape/README.md) | Forma rellena de un color, de un degradado o de un medio. | — |
 | [Paleta](./palette/README.md) | Define una paleta de colores para reutilizar en el grafo | — |
 | [Paleta a partir de un degradado](./paletteFromGradient/README.md) | Muestrea un degradado en un número fijo de colores | — |
 | [Paleta a partir de una imagen](./paletteFromImage/README.md) | Extrae los colores dominantes de una imagen (median cut) | [API](./paletteFromImage/api.md) |
