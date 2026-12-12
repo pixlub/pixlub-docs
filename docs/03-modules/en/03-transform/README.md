@@ -29,3 +29,5 @@
 | [Trim](./trimVideo/README.md) | Trims a portion of the video at a given time. | — |
 | [Speed](./speedVideo/README.md) | Speeds the video up or down. The output frame rate stays the same: what changes is which frames are pulled from the source. | — |
 | [Frame rate](./frameRateVideo/README.md) | Rewrites the video frame rate. Lowering it shrinks the file; raising it above the source duplicates frames. | — |
+| [Crop](./cropVideo/README.md) | Keeps an area of the video, in a free or fixed format: 9:16 for a story, 1:1 for a square, 16:9 for a screen. | — |
+| [Reverse](./reverseVideo/README.md) | Plays the video backwards, from the last frame to the first, sound included. | — |

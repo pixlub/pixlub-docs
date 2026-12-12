@@ -50,6 +50,10 @@ The files the module page accepts: drop them on the import area, or click it to 
 
    An image plugged into the **Background** input goes under the shape and sets the size of the result. The black arrow (**V**) drags the shape anywhere on it.
 
+5. **Rotate**
+
+   The dot above the shape turns it: Shift in 15° steps, Ctrl turns off the quarter-turn magnet.
+
 ## Settings
 
 | Setting | Effect |
@@ -59,11 +63,15 @@ The files the module page accepts: drop them on the import area, or click it to 
 | **Outline** | Width, colour and style (solid, dashes, dots). |
 | **Corners** | One rounding for all or per corner, and style: round, inverted round or straight. |
 | **Media** | Image seen through the shape: fill or whole, scale, offset. |
-| **Dimensions** | Size of the shape, in pixels. |
-| **Position** | Offset of the shape from the centre of the background, in %. With no background, the shape stays alone on its canvas. |
+| **Dimensions** | Size of the shape, in pixels, or **Relative**: in % of the background, otherwise of the output size; the shape then follows their size, a circle stays round. |
+| **Output size** | **Shape**: the image follows the shape and its outline. **Custom**: the image takes the given size, the shape is placed in it, transparent around. A connected background always sets the size. |
+| **Position** | Offset of the shape from the centre of the background or of the custom output, in %, and rotation around its centre. |
+| **Background** | Opacity of the image plugged in under the shape. |
 
 ## Tips
 
+- A photo in a circle makes an avatar in one move.
+- **Custom** output at 1920 × 1080 and a rectangle at 100% in **Relative** size: a plain or gradient backdrop for the whole graph.
 - Double-click a corner dot to change its style, for that corner only. On an image or a video, it changes the style of all four corners.
 - The same corners (rounding and style) apply to an image or a video in the image editor, the presentation and the video editor.
 

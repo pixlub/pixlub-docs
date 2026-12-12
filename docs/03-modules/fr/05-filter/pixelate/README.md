@@ -45,10 +45,13 @@ Par l’API, les fichiers et leurs formats sont détaillés dans la [vue API](./
 
 | Réglage | Effet |
 | --- | --- |
-| **Taille des pixels** | 1 à 64 px. |
+| **Taille des pixels** | 1 à 64 px, en pixels de l'image d'origine. La grille est centrée : les blocs gardent tous la même taille, les restes se partagent entre les deux bords. |
+| **Couleur du bloc** | **Moyenne** : mélange fidèle de tous les pixels du bloc. **Dominante** : la couleur la plus présente, pour des aplats nets façon pixel art. |
+| **Transparence nette** | Chaque bloc devient plein ou vide : bords de sprite nets sur une image détourée. |
 
 ## Astuces
 
+- Pour un rendu pixel art, choisissez **Dominante**, puis réduisez les couleurs avec Postériser ou une palette.
 - Pour masquer une zone (plaque, visage), pixelisez puis limitez l'effet par un masque dans le [graphe d'image](../../../../01-app/fr/02-image/01-image-graph.md).
 
 ## Exportation

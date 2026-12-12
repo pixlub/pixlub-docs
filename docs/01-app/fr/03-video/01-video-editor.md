@@ -8,7 +8,7 @@ L'[éditeur vidéo](https://pixlub.com/fr/video/editor) est un logiciel de monta
 
 | Zone | Rôle |
 | --- | --- |
-| Médias | Vos fichiers importés (vidéos, sons, images), les textes, les solides, les transitions, les compositions et les enregistrements. |
+| Médias | Vos fichiers importés (vidéos, sons, images), les textes, les formes, les transitions, les compositions et les enregistrements. |
 | Aperçu | La lecture du montage, en vue **Projet** ou **Plan** (le plan sélectionné seul). |
 | Panneau | Les réglages du plan sélectionné, ou ceux du projet (dimensions, cadence, fond). |
 | Timeline | Les pistes vidéo et son, les plans, la tête de lecture et les courbes d'animation. |
@@ -73,10 +73,10 @@ Chaque piste peut être **masquée**, **coupée** (son), **verrouillée** ou ré
 
 Les modules vidéo et image se posent en **effet** sur un plan. Leurs réglages sont **animables** : dépliez l'effet dans la timeline pour poser des images clés, puis affinez-les dans la vue **Courbes** ou la **Feuille**.
 
-## Textes, solides et transitions
+## Textes, formes et transitions
 
 - **Textes** : déposez un texte sur une piste, puis réglez police, styles et animations dans le panneau du plan. Une composition de texte posée se modifie d'un double-clic.
-- **Solides** : des aplats et formes à poser comme un plan.
+- **Formes** : des aplats et formes à poser comme un plan.
 - **Effets** : des effets visuels prêts à poser par-dessus un plan — ondes de clic, glissés, lumières, éclats, repères, ambiances. Chacun est une composition de formes, de particules et d'images clés : un double-clic l'ouvre pour en changer les couleurs, les formes ou le rythme.
 - **Sons** : près de deux cents bruitages rangés par thème — clics, interface, alertes, souffles, impacts, montées, magie, jeu rétro, science-fiction, cartoon, ambiances. Un clic écoute le son, un glissé le pose sur une piste. Chaque bruitage est synthétisé dans votre navigateur : aucun fichier n'est téléchargé, aucune musique n'est fournie.
 - **Transitions** : à déposer sur un raccord entre deux plans qui se touchent, ou au début et à la fin d'une piste. Deux plans qui se chevauchent sur la même piste deviennent un fondu.

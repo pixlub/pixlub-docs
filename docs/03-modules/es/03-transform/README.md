@@ -29,3 +29,5 @@
 | [Recorte](./trimVideo/README.md) | Recorta una parte del video en un momento dado. | — |
 | [Velocidad](./speedVideo/README.md) | Acelera o ralentiza el video. La velocidad de fotogramas de salida sigue siendo la misma: lo que cambia son los fotogramas que se piden al original. | — |
 | [Velocidad de fotogramas](./frameRateVideo/README.md) | Reescribe la velocidad de fotogramas del video. Bajarla aligera el archivo; subirla por encima de la del original duplica fotogramas. | — |
+| [Reencuadrar](./cropVideo/README.md) | Conserva una zona del video, en formato libre o fijo: 9:16 para una historia, 1:1 para un cuadrado, 16:9 para una pantalla. | — |
+| [Invertir](./reverseVideo/README.md) | Reproduce el video al revés, del último fotograma al primero, sonido incluido. | — |

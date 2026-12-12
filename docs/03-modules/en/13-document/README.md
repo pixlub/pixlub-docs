@@ -8,7 +8,6 @@
 | [Crop a PDF](./docCrop/README.md) | Trims a margin around the pages, without touching their content: the same everywhere, or specific to some pages. | — |
 | [Number pages](./docPageNumbers/README.md) | Adds a number to each page, where and how you want it. | — |
 | [Watermark](./docWatermark/README.md) | Lays translucent text or an image over the pages, once or as a tiled pattern. | — |
-| [Metadata](./docMetadata/README.md) | Reads and edits the title, author, subject and keywords of a PDF, or wipes them. | — |
 | [Sign a PDF](./docSign/README.md) | Places your signature, drawn or imported, on the pages you choose. | — |
 | [Images to PDF](./docImagesToPdf/README.md) | Combines images into a PDF: lay out your pages, one or more images each, placed wherever you want. | — |
 | [PDF to images](./docPdfToImages/README.md) | Exports each page as PNG, JPEG or WebP, at the chosen resolution. | — |

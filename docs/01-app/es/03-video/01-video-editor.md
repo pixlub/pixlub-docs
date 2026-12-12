@@ -8,7 +8,7 @@ El [editor de video](https://pixlub.com/es/video/editor) es un programa de edici
 
 | Zona | Función |
 | --- | --- |
-| Medios | Sus archivos importados (videos, sonidos, imágenes), los textos, los sólidos, las transiciones, las composiciones y las grabaciones. |
+| Medios | Sus archivos importados (videos, sonidos, imágenes), los textos, las formas, las transiciones, las composiciones y las grabaciones. |
 | Vista previa | La reproducción del montaje, en vista **Proyecto** o **Clip** (solo el clip seleccionado). |
 | Panel | Los ajustes del clip seleccionado, o los del proyecto (dimensiones, frecuencia de fotogramas, fondo). |
 | Línea de tiempo | Las pistas de video y de audio, los clips, el cabezal de reproducción y las curvas de animación. |
@@ -73,10 +73,10 @@ Cada pista se puede **ocultar**, **silenciar** (audio), **bloquear** o reordenar
 
 Los módulos de video y de imagen se colocan como **efecto** sobre un clip. Sus ajustes son **animables**: despliegue el efecto en la línea de tiempo para colocar fotogramas clave y luego afínelos en la vista **Curvas** o en la **Hoja**.
 
-## Textos, sólidos y transiciones
+## Textos, formas y transiciones
 
 - **Textos**: suelte un texto en una pista y luego ajuste la fuente, los estilos y las animaciones en el panel del clip. Una composición de texto colocada se modifica con un doble clic.
-- **Sólidos**: colores sólidos y formas que se colocan como un clip.
+- **Formas**: colores sólidos y formas que se colocan como un clip.
 - **Efectos**: efectos visuales listos para colocar sobre un clip: ondas de clic, deslizamientos, luces, destellos, marcas, ambientes. Cada uno es una composición de formas, partículas y fotogramas clave: un doble clic la abre para cambiar sus colores, sus formas o su ritmo.
 - **Sonidos**: cerca de doscientos efectos de sonido agrupados por tema: clics, interfaz, alertas, soplos, impactos, subidas, magia, juego retro, ciencia ficción, dibujos animados, ambientes. Un clic reproduce el sonido y, al arrastrarlo, se coloca en una pista. Cada efecto de sonido se sintetiza en su navegador: no se descarga ningún archivo ni se incluye música.
 - **Transiciones**: se sueltan sobre un punto de edición entre dos clips que se tocan, o al principio y al final de una pista. Dos clips que se superponen en la misma pista se convierten en un fundido.

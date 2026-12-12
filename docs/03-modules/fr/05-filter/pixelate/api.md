@@ -20,7 +20,9 @@ Réduit l'image en gros pixels (effet pixel art)
 
 | Réglage | Type | Par défaut | Valeurs permises | Description |
 | --- | --- | --- | --- | --- |
-| `size` | `number` | `8` | min 1 px · max 64 px · pas de 1 | **Taille des pixels**<br />Taille des pixels de l'image réduite. |
+| `size` | `number` | `8` | min 1 px · max 64 px · pas de 1 | **Taille des pixels**<br />Côté de chaque bloc, en pixels de l'image d'origine. La grille est centrée : les restes se partagent entre les deux bords. |
+| `sample` | `string` | `"average"` | `average` Moyenne<br />`dominant` Dominante | **Couleur du bloc**<br />Moyenne : mélange fidèle de tous les pixels du bloc. Dominante : la couleur la plus présente, pour des aplats nets façon pixel art. |
+| `hardAlpha` | `boolean` | `false` |  | **Transparence nette**<br />Chaque bloc devient plein ou vide, sans demi-transparence : bords de sprite nets. |
 
 ### Taille
 
@@ -50,7 +52,7 @@ Réduit l'image en gros pixels (effet pixel art)
 curl -X POST https://api.pixlub.com/v1/modules/pixelate \
   -H "X-API-Key: $PIXLUB_API_KEY" \
   -F in=@in.png \
-  -F 'params={"size":8}'
+  -F 'params={"size":8,"sample":"average","hardAlpha":false}'
 ```
 
 ### JavaScript
@@ -60,7 +62,7 @@ import { openAsBlob } from 'node:fs'
 
 const form = new FormData()
 form.append('in', await openAsBlob('in.png'), 'in.png')
-form.append('params', JSON.stringify({"size":8}))
+form.append('params', JSON.stringify({"size":8,"sample":"average","hardAlpha":false}))
 
 const res = await fetch('https://api.pixlub.com/v1/modules/pixelate', {
   method: 'POST',
@@ -81,7 +83,7 @@ res = requests.post(
     "https://api.pixlub.com/v1/modules/pixelate",
     headers={"X-API-Key": os.environ["PIXLUB_API_KEY"]},
     files=[("in", open("in.png", "rb"))],
-    data={"params": json.dumps({"size": 8})},
+    data={"params": json.dumps({"size": 8, "sample": "average", "hardAlpha": False})},
 )
 res.raise_for_status()
 result = res.json()
@@ -95,7 +97,7 @@ print(output["url"])
 import pixlub
 
 client = pixlub.Client()  # PIXLUB_API_KEY, PIXLUB_BASE_URL
-result = client.tools.run("pixelate", image="photo.png", params={"size": 8})
+result = client.tools.run("pixelate", image="photo.png", params={"size": 8, "sample": "average", "hardAlpha": False})
 result.save(f"pixelate{result.extension}")
 print(result.cost, result.credits_balance)
 ```
@@ -109,7 +111,7 @@ if err != nil {
 }
 result, err := client.Tools.Run(ctx, "pixelate", pixlub.RunRequest{
     Image: pixlub.FromPath("photo.png"),
-    Params: map[string]any{"size": 8},
+    Params: map[string]any{"size": 8, "sample": "average", "hardAlpha": false},
 })
 if err != nil {
     log.Fatal(err)
@@ -180,6 +182,20 @@ Le schéma JSON exact des réglages, celui que l'API applique pour valider le ch
       "minimum": 1,
       "maximum": 64,
       "multipleOf": 1
+    },
+    "sample": {
+      "title": "Block color",
+      "default": "average",
+      "type": "string",
+      "enum": [
+        "average",
+        "dominant"
+      ]
+    },
+    "hardAlpha": {
+      "title": "Hard transparency",
+      "default": false,
+      "type": "boolean"
     },
     "frameMethod": {
       "title": "Method",

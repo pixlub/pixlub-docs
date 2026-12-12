@@ -29,3 +29,5 @@
 | [Découpe](./trimVideo/README.md) | Découpe une partie de la vidéo à un moment donné. | — |
 | [Vitesse](./speedVideo/README.md) | Accélère ou ralentit la vidéo. La cadence de sortie reste la même : ce sont les images demandées à la source qui changent. | — |
 | [Cadence](./frameRateVideo/README.md) | Réécrit la cadence de la vidéo. Baisser la cadence allège le fichier ; l'augmenter au-delà de la source duplique des images. | — |
+| [Recadrer](./cropVideo/README.md) | Garde une zone de la vidéo, dans un format libre ou imposé : 9:16 pour une story, 1:1 pour un carré, 16:9 pour un écran. | — |
+| [Inverser](./reverseVideo/README.md) | Lit la vidéo à l'envers, de la dernière image à la première, son compris. | — |

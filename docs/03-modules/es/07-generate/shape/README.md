@@ -50,6 +50,10 @@ Los archivos que acepta la página del módulo: suéltelos en la zona de importa
 
    Una imagen conectada a la entrada **Fondo** pasa bajo la forma y define el tamaño del resultado. La flecha negra (**V**) arrastra la forma donde se quiera.
 
+5. **Girar**
+
+   El punto sobre la forma la hace girar: Mayús en pasos de 15°, Ctrl quita el imán de los cuartos de vuelta.
+
 ## Ajustes
 
 | Ajuste | Efecto |
@@ -59,11 +63,15 @@ Los archivos que acepta la página del módulo: suéltelos en la zona de importa
 | **Contorno** | Grosor, color y estilo (continuo, guiones, puntos). |
 | **Esquinas** | Redondeo común o esquina por esquina, y estilo: redondo, redondo invertido o recto. |
 | **Medio** | Imagen vista a través de la forma: rellenar o entera, escala, desplazamiento. |
-| **Dimensiones** | Tamaño de la forma, en píxeles. |
-| **Posición** | Desplazamiento de la forma desde el centro del fondo, en %. Sin fondo, la forma queda sola en su lienzo. |
+| **Dimensiones** | Tamaño de la forma, en píxeles, o **Relativa**: en % del fondo, si no del tamaño del resultado; la forma sigue entonces su tamaño, un círculo sigue redondo. |
+| **Tamaño del resultado** | **Forma**: la imagen sigue la forma y su contorno. **Libre**: la imagen toma el tamaño indicado, la forma se coloca en ella, transparente alrededor. Un fondo conectado siempre define el tamaño. |
+| **Posición** | Desplazamiento de la forma desde el centro del fondo o del resultado libre, en %, y rotación alrededor de su centro. |
+| **Fondo** | Opacidad de la imagen conectada bajo la forma. |
 
 ## Consejos
 
+- Una foto en un círculo da un avatar en un gesto.
+- Resultado **Libre** en 1920 × 1080 y un rectángulo al 100 % en tamaño **Relativa**: un fondo liso o degradado para todo el grafo.
 - Un doble clic en el punto de una esquina cambia su estilo, solo para esa esquina. En una imagen o un video, cambia el de sus cuatro esquinas.
 - Las mismas esquinas (redondeo y estilo) se ajustan en una imagen o un video en el editor de imagen, la presentación y el montaje.
 

@@ -16,7 +16,7 @@ Image modules are used on their own page, chained in the [image graph](./01-imag
 | Adjustment | Light and color: levels, curves, exposure, hue and saturation, black and white, outline and shadow. |
 | Filters | Blurs, sharpening, denoising, style effects (pixel, halftone, paint, CRT) and light (bloom, rays, vignette). |
 | Compose | Merge images, apply a mask, split or join channels, arrange a batch or a sprite sheet. |
-| Generation | Create images without a source: noise, solids, patterns, palettes, glows, lightning, particles, paths. |
+| Generation | Create images without a source: noise, shapes, patterns, palettes, glows, lightning, particles, paths. |
 | API services | AI modules, computed on our servers: background removal, face blur, decal. |
 | Text | Write a text and render it as an image. |
 | Conversion | Change a file's format. |

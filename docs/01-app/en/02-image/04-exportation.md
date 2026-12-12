@@ -78,8 +78,32 @@ During the export, a window follows each stage (rendering, encoding, upload and 
 
 With several images (a batch, or an animation from the graph), two paths open:
 
-- **One file per image**, with an image format. The **Batch** section picks the delivery (**ZIP archive** or **Separate files**) and the **file name**: `{i}` is replaced by the image number, `{n}` by how many there are. `photo_{i}` gives `photo_1.png`, `photo_2.png`…
+- **One file per image**, with an image format. The **Batch** section picks the delivery (**ZIP archive** or **Separate files**); names are set below the formats (see [File names](#file-names)).
 - **A single animated file**: animated GIF, APNG, or a video (MP4, WebM…). The **frame rate** sets the frames per second; animated formats add the **loops** (0 = forever) and **optimisation**, which only re-encodes the area that changes from one frame to the next.
+
+## File names
+
+Every app names its files the same way: **the original file, the site, then the tool**. `image.png` run through the blur gives `image-pixlub.com-blur.png`; in an editor, the project name stands for the original file (`poster-pixlub.com-imageEditor.png`).
+
+At the bottom of the dialog, the **Name** field shows the name that will be used; the extension follows the chosen format.
+
+- **One file**: type the name you want. It only applies to this export.
+- **Several files**: **Common name** gives the whole batch one name (`image_%i` → `image_1.png`, `image_2.png`…), **One per file** lists each file so you can rename it on its own. The ZIP **archive** has its own name.
+- **Template**: the default name for all your exports, in every app. Ready-made templates (Pixlub, original name, name + date, timestamped, numbered…) or a custom template with tags:
+
+| Tag | Replaced by |
+| --- | --- |
+| `%filename` | the original file, or the project, without extension |
+| `%module` | the tool: the module, or the app (`graph`, `imageEditor`, `videoEditor`…) |
+| `%host` | `pixlub.com` |
+| `%date`, `%time` | the date (`2026-12-11`) and time (`14-30-05`) of the export |
+| `%i`, `%n` | the file's number in the batch, and how many there are |
+| `%format` | the format's extension |
+
+> [!NOTE]
+> **Basic and Pro plans**
+>
+> Choosing file names and the template is included in the Basic and Pro plans. The free plan keeps the default name, `file-pixlub.com-tool`.
 
 > [!NOTE]
 > **Plan limits**
@@ -210,7 +234,6 @@ Each setting only shows up for the formats that use it.
 | **Colour** · Background<br />Fills the transparent areas of the exported image. | PNG-32, PNG-8, JPEG, WebP, AVIF, JPEG XL, HEIC, GIF, TIFF, BMP, TGA, ICO, JPEG 2000, QOI, DDS, PKM, PDF, PSD, PPM, PGM, PBM, XBM, Animated GIF, APNG, MP4, WebM, Matroska, QuickTime, AVI, Ogg Theora |  | `#ffffff` |
 | **Scale** · Size<br />Share of the original size. 100% exports the image as it is. | PNG-32, PNG-8, JPEG, WebP, AVIF, JPEG XL, HEIC, GIF, TIFF, BMP, TGA, ICO, JPEG 2000, QOI, DDS, PKM, PDF, PSD, PPM, PGM, PBM, XBM, Animated GIF, APNG, MP4, WebM, Matroska, QuickTime, AVI, Ogg Theora | 1 – 100 % | `100 %` |
 | **Delivery** · Batch | PNG-32, PNG-8, JPEG, WebP, AVIF, JPEG XL, HEIC, GIF, TIFF, BMP, TGA, ICO, JPEG 2000, QOI, DDS, PKM, PDF, PSD, PPM, PGM, PBM, XBM | ZIP archive, Separate files | `ZIP archive` |
-| **File name** · Batch<br />\{i\} is replaced by the image number, \{n\} by how many there are. | PNG-32, PNG-8, JPEG, WebP, AVIF, JPEG XL, HEIC, GIF, TIFF, BMP, TGA, ICO, JPEG 2000, QOI, DDS, PKM, PDF, PSD, PPM, PGM, PBM, XBM |  | `export_{i}` |
 
 > [!TIP]
 > **Transparency**

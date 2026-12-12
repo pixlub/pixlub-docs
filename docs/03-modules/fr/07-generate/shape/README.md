@@ -50,6 +50,10 @@ Les fichiers que la page du module accepte : déposez-les sur la zone d’import
 
    Une image branchée sur l'entrée **Arrière-plan** passe sous la forme et donne sa taille au résultat. La flèche noire (**V**) glisse la forme où l'on veut dessus.
 
+5. **Tourner**
+
+   Le point au-dessus de la forme la fait pivoter : Maj par crans de 15°, Ctrl coupe l'aimant des quarts de tour.
+
 ## Réglages
 
 | Réglage | Effet |
@@ -59,11 +63,15 @@ Les fichiers que la page du module accepte : déposez-les sur la zone d’import
 | **Contour** | Épaisseur, couleur et style (plein, tirets, points). |
 | **Coins** | Arrondi commun ou coin par coin, et style : rond, rond inversé ou droit. |
 | **Média** | Image vue à travers la forme : remplir ou entière, échelle, décalage. |
-| **Dimensions** | Taille de la forme, en pixels. |
-| **Position** | Décalage de la forme depuis le centre de l'arrière-plan, en %. Sans arrière-plan, la forme reste seule sur sa toile. |
+| **Dimensions** | Taille de la forme, en pixels, ou **Relative** : en % de l'arrière-plan, sinon de la taille du rendu ; la forme suit alors leur taille, un cercle reste rond. |
+| **Taille du rendu** | **Forme** : l'image suit la forme et son contour. **Libre** : l'image prend la taille donnée, la forme s'y place, transparente autour. Un arrière-plan branché donne toujours sa taille. |
+| **Position** | Décalage de la forme depuis le centre de l'arrière-plan ou du rendu libre, en %, et rotation autour de son centre. |
+| **Arrière-plan** | Opacité de l'image branchée sous la forme. |
 
 ## Astuces
 
+- Une photo dans un cercle donne un avatar en un geste.
+- Rendu **Libre** en 1920 × 1080 et rectangle à 100 % en taille **Relative** : un fond uni ou en dégradé pour tout le graphe.
 - Un double-clic sur la pastille d'un coin change son style, pour ce coin seul. Sur une image ou une vidéo, il change celui de ses quatre coins.
 - Les mêmes coins (arrondi et style) se règlent sur une image ou une vidéo dans l'éditeur d'image, la présentation et le montage.
 

@@ -45,10 +45,13 @@ Through the API, the files and their formats are detailed in the [API view](./ap
 
 | Setting | Effect |
 | --- | --- |
-| **Pixel size** | 1 to 64 px. |
+| **Pixel size** | 1 to 64 px, in pixels of the original image. The grid is centered: every block keeps the same size, leftovers are split between both edges. |
+| **Block color** | **Average**: faithful mix of every pixel in the block. **Dominant**: the most common color, for crisp pixel-art flats. |
+| **Hard transparency** | Each block becomes fully opaque or empty: crisp sprite edges on a cut-out image. |
 
 ## Tips
 
+- For a pixel-art look, pick **Dominant**, then reduce the colors with Posterize or a palette.
 - To hide an area (plate, face), pixelate and limit the effect with a mask in the [image graph](../../../../01-app/en/02-image/01-image-graph.md).
 
 ## Export

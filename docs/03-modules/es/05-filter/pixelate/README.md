@@ -45,10 +45,13 @@ Mediante la API, los archivos y sus formatos se detallan en la [vista API](./api
 
 | Ajuste | Efecto |
 | --- | --- |
-| **Tamaño de los píxeles** | 1 a 64 px. |
+| **Tamaño de los píxeles** | 1 a 64 px, en píxeles de la imagen original. La cuadrícula está centrada: todos los bloques tienen el mismo tamaño, los restos se reparten entre ambos bordes. |
+| **Color del bloque** | **Media**: mezcla fiel de todos los píxeles del bloque. **Dominante**: el color más presente, para tonos planos nítidos al estilo pixel art. |
+| **Transparencia nítida** | Cada bloque queda totalmente opaco o vacío: bordes de sprite nítidos en una imagen recortada. |
 
 ## Consejos
 
+- Para un aspecto pixel art, elija **Dominante** y luego reduzca los colores con Posterizar o una paleta.
 - Para ocultar una zona (matrícula, rostro), pixele y luego limite el efecto con una máscara en el [grafo de imagen](../../../../01-app/es/02-image/01-image-graph.md).
 
 ## Exportación

@@ -8,7 +8,6 @@
 | [Rogner un PDF](./docCrop/README.md) | Retire une marge autour des pages, sans toucher à leur contenu : la même partout, ou propre à certaines pages. | — |
 | [Numéroter les pages](./docPageNumbers/README.md) | Ajoute un numéro sur chaque page, à la place et au format de votre choix. | — |
 | [Filigrane](./docWatermark/README.md) | Pose un texte ou une image translucide sur les pages, une fois ou en mosaïque. | — |
-| [Métadonnées](./docMetadata/README.md) | Lit et modifie le titre, l’auteur, le sujet et les mots-clés d’un PDF, ou les efface. | — |
 | [Signer un PDF](./docSign/README.md) | Pose votre signature, dessinée ou importée, sur les pages choisies. | — |
 | [Images vers PDF](./docImagesToPdf/README.md) | Assemble des images en un PDF : composez vos pages, une ou plusieurs images chacune, placées où vous voulez. | — |
 | [PDF vers images](./docPdfToImages/README.md) | Exporte chaque page en PNG, JPEG ou WebP, à la résolution choisie. | — |

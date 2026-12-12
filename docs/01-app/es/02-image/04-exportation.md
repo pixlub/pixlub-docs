@@ -78,8 +78,32 @@ Durante la exportación, una ventana sigue cada etapa (renderizado, codificació
 
 Con varias imágenes (un lote, o una animación del grafo), hay dos caminos:
 
-- **Un archivo por imagen**, con un formato de imagen. La sección **Lote** elige cómo se entregan (**Archivo ZIP** o **Archivos separados**) y el **nombre de archivo**: `{i}` se sustituye por el número de la imagen y `{n}` por el total. `foto_{i}` da `foto_1.png`, `foto_2.png`…
+- **Un archivo por imagen**, con un formato de imagen. La sección **Lote** elige cómo se entregan (**Archivo ZIP** o **Archivos separados**); los nombres se ajustan bajo los formatos (ver [Nombre de los archivos](#nombre-de-los-archivos)).
 - **Un solo archivo animado**: GIF animado, APNG o un video (MP4, WebM…). La **velocidad de fotogramas** fija el número de imágenes por segundo; los formatos animados añaden las **repeticiones** (0 = bucle infinito) y la **optimización**, que solo vuelve a codificar la zona que cambia de un fotograma a otro.
+
+## Nombre de los archivos
+
+Todas las aplicaciones nombran sus archivos del mismo modo: **el archivo original, el sitio y la herramienta**. `imagen.png` pasada por el desenfoque da `imagen-pixlub.com-blur.png`; en un editor, el nombre del proyecto hace de archivo original (`cartel-pixlub.com-imageEditor.png`).
+
+Al pie de la ventana, el campo **Nombre** muestra el nombre que se usará; la extensión sigue el formato elegido.
+
+- **Un archivo**: escriba el nombre que desee. Solo vale para esta exportación.
+- **Varios archivos**: **Nombre común** da un mismo nombre a todo el lote (`imagen_%i` → `imagen_1.png`, `imagen_2.png`…), **Uno por archivo** lista cada archivo para renombrarlo por separado. El **archivo ZIP** tiene su propio nombre.
+- **Plantilla**: el nombre por defecto de todas sus exportaciones, en todas las aplicaciones. Plantillas listas (Pixlub, nombre original, nombre + fecha, con fecha y hora, numerado…) o una plantilla personalizada con etiquetas:
+
+| Etiqueta | Se sustituye por |
+| --- | --- |
+| `%filename` | el archivo original, o el proyecto, sin extensión |
+| `%module` | la herramienta: el módulo, o la aplicación (`graph`, `imageEditor`, `videoEditor`…) |
+| `%host` | `pixlub.com` |
+| `%date`, `%time` | la fecha (`2026-12-11`) y la hora (`14-30-05`) de la exportación |
+| `%i`, `%n` | el número del archivo en el lote, y el total |
+| `%format` | la extensión del formato |
+
+> [!NOTE]
+> **Planes Basic y Pro**
+>
+> Elegir el nombre de los archivos y la plantilla está incluido en los planes Basic y Pro. El plan gratuito mantiene el nombre por defecto, `archivo-pixlub.com-herramienta`.
 
 > [!NOTE]
 > **Límites de su plan**
@@ -210,7 +234,6 @@ Cada ajuste solo aparece en los formatos que lo usan.
 | **Color** · Fondo<br />Rellena las zonas transparentes de la imagen exportada. | PNG-32, PNG-8, JPEG, WebP, AVIF, JPEG XL, HEIC, GIF, TIFF, BMP, TGA, ICO, JPEG 2000, QOI, DDS, PKM, PDF, PSD, PPM, PGM, PBM, XBM, GIF animado, APNG, MP4, WebM, Matroska, QuickTime, AVI, Ogg Theora |  | `#ffffff` |
 | **Escala** · Tamaño<br />Proporción del tamaño original. 100 % exporta la imagen tal cual. | PNG-32, PNG-8, JPEG, WebP, AVIF, JPEG XL, HEIC, GIF, TIFF, BMP, TGA, ICO, JPEG 2000, QOI, DDS, PKM, PDF, PSD, PPM, PGM, PBM, XBM, GIF animado, APNG, MP4, WebM, Matroska, QuickTime, AVI, Ogg Theora | 1 – 100 % | `100 %` |
 | **Entrega** · Lote | PNG-32, PNG-8, JPEG, WebP, AVIF, JPEG XL, HEIC, GIF, TIFF, BMP, TGA, ICO, JPEG 2000, QOI, DDS, PKM, PDF, PSD, PPM, PGM, PBM, XBM | Archivo ZIP, Archivos separados | `Archivo ZIP` |
-| **Nombre de archivo** · Lote<br />\{i\} se reemplaza por el número de la imagen y \{n\}, por el total. | PNG-32, PNG-8, JPEG, WebP, AVIF, JPEG XL, HEIC, GIF, TIFF, BMP, TGA, ICO, JPEG 2000, QOI, DDS, PKM, PDF, PSD, PPM, PGM, PBM, XBM |  | `export_{i}` |
 
 > [!TIP]
 > **Transparencia**

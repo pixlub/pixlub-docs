@@ -8,7 +8,6 @@
 | [Recortar un PDF](./docCrop/README.md) | Quita un margen alrededor de las páginas, sin tocar su contenido: el mismo en todas o uno propio para algunas páginas. | — |
 | [Numerar las páginas](./docPageNumbers/README.md) | Añade un número en cada página, en el lugar y con el formato que elija. | — |
 | [Marca de agua](./docWatermark/README.md) | Coloca un texto o una imagen translúcidos sobre las páginas, una vez o en mosaico. | — |
-| [Metadatos](./docMetadata/README.md) | Lee y modifica el título, el autor, el asunto y las palabras clave de un PDF, o los borra. | — |
 | [Firmar un PDF](./docSign/README.md) | Coloca su firma, dibujada o importada, en las páginas que elija. | — |
 | [Imágenes a PDF](./docImagesToPdf/README.md) | Reúne imágenes en un PDF: componga sus páginas, con una o varias imágenes cada una, colocadas donde quiera. | — |
 | [PDF a imágenes](./docPdfToImages/README.md) | Exporta cada página en PNG, JPEG o WebP, a la resolución elegida. | — |

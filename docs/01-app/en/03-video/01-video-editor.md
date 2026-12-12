@@ -8,7 +8,7 @@ The [video editor](https://pixlub.com/en/video/editor) is a complete editing too
 
 | Area | Role |
 | --- | --- |
-| Media | Your imported files (videos, sounds, images), texts, solids, transitions, compositions and recordings. |
+| Media | Your imported files (videos, sounds, images), texts, shapes, transitions, compositions and recordings. |
 | Preview | Playback of the edit, in **Project** or **Clip** view (the selected clip alone). |
 | Panel | Settings of the selected clip, or of the project (size, frame rate, background). |
 | Timeline | Video and audio tracks, clips, playhead and animation curves. |
@@ -73,10 +73,10 @@ Each track can be **hidden**, **muted**, **locked** or reordered by drag and dro
 
 Video and image modules are placed as **effects** on a clip. Their settings are **animatable**: expand the effect in the timeline to set keyframes, then refine them in the **Curves** view or the **Dope sheet**.
 
-## Texts, solids and transitions
+## Texts, shapes and transitions
 
 - **Texts**: drop a text on a track, then set its font, styles and animations in the clip panel. A placed text composition is edited with a double-click.
-- **Solids**: flat colors and shapes placed like a clip.
+- **Shapes**: flat colors and shapes placed like a clip.
 - **Effects**: ready-made visual effects to place above a clip — click ripples, swipes, lights, bursts, pointers, ambiences. Each one is a composition of shapes, particles and keyframes: a double-click opens it to change its colours, shapes or pacing.
 - **Sounds**: nearly two hundred sound effects sorted by theme — clicks, interface, alerts, whooshes, impacts, risers, magic, retro game, sci-fi, cartoon, ambiences. A click plays the sound, a drag places it on a track. Every sound effect is synthesized in your browser: no file is downloaded, and no music is provided.
 - **Transitions**: drop them on a cut between two touching clips, or at the start and end of a track. Two clips overlapping on the same track become a crossfade.

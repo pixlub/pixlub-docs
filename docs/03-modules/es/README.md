@@ -55,6 +55,8 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | [Recorte](./03-transform/trimVideo/README.md) | Recorta una parte del video en un momento dado. | — |
 | [Velocidad](./03-transform/speedVideo/README.md) | Acelera o ralentiza el video. La velocidad de fotogramas de salida sigue siendo la misma: lo que cambia son los fotogramas que se piden al original. | — |
 | [Velocidad de fotogramas](./03-transform/frameRateVideo/README.md) | Reescribe la velocidad de fotogramas del video. Bajarla aligera el archivo; subirla por encima de la del original duplica fotogramas. | — |
+| [Reencuadrar](./03-transform/cropVideo/README.md) | Conserva una zona del video, en formato libre o fijo: 9:16 para una historia, 1:1 para un cuadrado, 16:9 para una pantalla. | — |
+| [Invertir](./03-transform/reverseVideo/README.md) | Reproduce el video al revés, del último fotograma al primero, sonido incluido. | — |
 
 ## Ajuste
 
@@ -131,7 +133,6 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | --- | --- | --- |
 | [Ruido](./07-generate/noise/README.md) | Genera un ruido procedural (Perlin, simplex, aleatorio, Voronoi, puntos, cubista, esquirlas) con posprocesamiento y fusión | [API](./07-generate/noise/api.md) |
 | [Dibujar una máscara](./07-generate/drawShape/README.md) | Dibuja formas precisas (curvas) combinadas por suma o resta, con salida en máscara | — |
-| [Sólido](./07-generate/solid/README.md) | Genera una forma rellena de un color sólido o de un degradado | [API](./07-generate/solid/api.md) |
 | [Forma](./07-generate/shape/README.md) | Forma rellena de un color, de un degradado o de un medio. | — |
 | [Paleta](./07-generate/palette/README.md) | Define una paleta de colores para reutilizar en el grafo | — |
 | [Paleta a partir de un degradado](./07-generate/paletteFromGradient/README.md) | Muestrea un degradado en un número fijo de colores | — |
@@ -168,13 +169,26 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | [Vector2D](./09-operation/vector2/README.md) | Une dos números en un vector (X, Y). | — |
 | [Vector3D](./09-operation/vector3/README.md) | Une tres números en un vector (X, Y, Z). | — |
 | [Vector split](./09-operation/vectorSplit/README.md) | Separa un vector en sus números X, Y y Z. | — |
+| [Valor de texto](./09-operation/textValue/README.md) | Emite un texto constante. | — |
+| [Texto a número](./09-operation/textToNumber/README.md) | Lee un número en un texto; 0 si no contiene ninguno. | — |
+| [Número a texto](./09-operation/numberToText/README.md) | Escribe un número como texto, con los decimales elegidos. | — |
+| [Fuente](./09-operation/font/README.md) | Elige o importa una fuente, para conectarla a un ajuste de fuente expuesto. | — |
+| [Longitud del texto](./09-operation/textLength/README.md) | Número de caracteres de un texto. | — |
+| [Fecha y hora](./09-operation/dateTime/README.md) | Escribe la hora actual según un formato, actualizada cada segundo o fija. | — |
+| [Combinar textos](./09-operation/combineText/README.md) | Une varios textos uno tras otro, con un separador. | — |
+| [Dividir texto](./09-operation/splitText/README.md) | Divide un texto en cada delimitador; cada parte sale por su puerto. | — |
+| [Formatear texto](./09-operation/formatText/README.md) | Rellena una plantilla: cada \{clave\} se convierte en su valor, ajustado o conectado. | — |
+| [Contar en el texto](./09-operation/countText/README.md) | Número de veces que un texto aparece en otro. | — |
+| [Mayúsculas](./09-operation/letterCase/README.md) | Pone un texto en minúsculas, mayúsculas o con iniciales mayúsculas. | — |
+| [Unicode](./09-operation/unicode/README.md) | Pasa de un código Unicode a su carácter, o de un carácter a su código. | — |
+| [Sustituir texto](./09-operation/replaceText/README.md) | Sustituye un texto por otro, en todas partes o un número de veces elegido. | — |
+| [Normalizar](./09-operation/normalize/README.md) | Lleva un número entre 0 y 1 según un rango, o un vector a una longitud de 1. | — |
 
 ## Texto
 
 | Módulo | Descripción | API |
 | --- | --- | --- |
 | [Texto](./10-text/text/README.md) | Compone un texto: tipografía, color sólido o degradado, pila de estilos y animación. | — |
-| [Texto a imagen](./10-text/textRender/README.md) | Renderiza un texto en un marco elegido: tamaño, anclaje, fondo. | — |
 
 ## Colores
 
@@ -200,7 +214,6 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | [Recortar un PDF](./13-document/docCrop/README.md) | Quita un margen alrededor de las páginas, sin tocar su contenido: el mismo en todas o uno propio para algunas páginas. | — |
 | [Numerar las páginas](./13-document/docPageNumbers/README.md) | Añade un número en cada página, en el lugar y con el formato que elija. | — |
 | [Marca de agua](./13-document/docWatermark/README.md) | Coloca un texto o una imagen translúcidos sobre las páginas, una vez o en mosaico. | — |
-| [Metadatos](./13-document/docMetadata/README.md) | Lee y modifica el título, el autor, el asunto y las palabras clave de un PDF, o los borra. | — |
 | [Firmar un PDF](./13-document/docSign/README.md) | Coloca su firma, dibujada o importada, en las páginas que elija. | — |
 | [Imágenes a PDF](./13-document/docImagesToPdf/README.md) | Reúne imágenes en un PDF: componga sus páginas, con una o varias imágenes cada una, colocadas donde quiera. | — |
 | [PDF a imágenes](./13-document/docPdfToImages/README.md) | Exporta cada página en PNG, JPEG o WebP, a la resolución elegida. | — |
@@ -216,24 +229,33 @@ Los módulos marcados **API** se llaman mediante la [API](../../02-api/es/01-get
 | [Extraer el texto (OCR)](./13-document/docOcrText/README.md) | Lee el texto de un PDF, de un escaneo o de una foto de documento y lo exporta como texto sin formato o como PDF con búsqueda. | — |
 | [Comparar dos PDF](./13-document/docCompare/README.md) | Enumera las líneas añadidas y eliminadas página por página, y señala las páginas cuyo aspecto ha cambiado. | — |
 
+## Archivos
+
+| Módulo | Descripción | API |
+| --- | --- | --- |
+| [Metadatos de archivo](./14-file/fileMetadata/README.md) | Lee todos los metadatos de un archivo (EXIF, GPS, XMP, etiquetas de vídeo, información del PDF, cabecera…), los modifica o quita una parte, sin dañar el archivo. | — |
+| [Archivo ZIP](./14-file/fileArchive/README.md) | Guarda archivos en un ZIP, o abre un archivo comprimido (ZIP, TAR, TAR.GZ, GZ) para extraerlo entero o en parte. | — |
+| [Huella de archivo](./14-file/fileHash/README.md) | Calcula la huella (SHA-256, SHA-1, SHA-512, MD5, CRC32, BLAKE3) de cualquier archivo y comprueba que coincide con la esperada. | — |
+| [Cifrar un archivo](./14-file/fileEncrypt/README.md) | Protege cualquier archivo con una contraseña, cifrado con AES-256: ZIP, 7z, OpenPGP o PDF protegido, a elegir; o los descifra. | — |
+
 ## 3D
 
 | Módulo | Descripción | API |
 | --- | --- | --- |
-| [Modelo 3D](./14-model3d/model3d/README.md) | Importa un modelo 3D (GLB, GLTF, OBJ, FBX, STL): materiales y animación. Su vista se elige con una «Cámara 3D»; se fusiona sobre una imagen con «Fusión de modelo 3D». | — |
-| [Fusión de modelo 3D](./14-model3d/model3dMerge/README.md) | Renderiza un modelo 3D y lo superpone sobre una imagen: posición, rotación, escala. | — |
-| [Forma 3D](./14-model3d/shape3d/README.md) | Crea un objeto 3D básico (cubo, plano, esfera, cilindro, cono, anillo): malla, transformación y un material por cara, ajustado en el sitio o conectado desde un nodo Material. | — |
-| [Deformación 3D](./14-model3d/deform3d/README.md) | Deforma un objeto 3D del grafo: viento de bandera, pliegue, torsión, onda, ruido o afilado. El viento, la onda, el ruido y la torsión se mueven solos en el tiempo, en un bucle sin costura. | — |
-| [Escena 3D](./14-model3d/scene3d/README.md) | La Fusión del 3D: reúne varios objetos 3D del grafo en uno solo. Cada objeto conserva sus materiales y su animación, y recibe en la lista su posición, rotación y escala. | — |
-| [Subdivisión 3D](./14-model3d/subdivide3d/README.md) | Corta las facetas de un objeto 3D del grafo y lo redondea si se sube el suavizado: más detalle para una deformación o un desplazamiento, aristas suavizadas. | — |
-| [Desplazamiento 3D](./14-model3d/displace3d/README.md) | Esculpe un objeto 3D del grafo con una imagen: cada punto de la malla sale o entra según la claridad de la textura en ese lugar. Una textura animada hace moverse el relieve. | — |
-| [Repetición 3D](./14-model3d/repeat3d/README.md) | Copia un objeto 3D del grafo en línea, en círculo o en cuadrícula: una escalera, una corona, un muro de cubos, sin recalcular la malla de cada copia. | — |
-| [Partículas 3D](./14-model3d/particles3d/README.md) | Siembra un objeto 3D del grafo en partículas: forma de emisión (punto, cuadrado, círculo, cubo, esfera o Camino 3D), impulso, gravedad, suelo, rotación, tamaño y color a lo largo de la vida. La animación se repite sin costura. | — |
-| [Camino 3D](./14-model3d/path3d/README.md) | Traza un camino en el espacio: puntos unidos en curva, abiertos o en bucle, o un camino predefinido (círculo, espiral, onda, nudo). Para conectar a las Partículas 3D y que lo sigan. | — |
-| [Cámara 3D](./14-model3d/camera3d/README.md) | Da su vista a un modelo 3D: colocación de la cámara (órbita, vista fija o libre), distancia, focal e iluminación. El modelo sale con esta vista, listo para fusionarse sobre una imagen. | — |
+| [Modelo 3D](./15-model3d/model3d/README.md) | Importa un modelo 3D (GLB, GLTF, OBJ, FBX, STL): materiales y animación. Su vista se elige con una «Cámara 3D»; se fusiona sobre una imagen con «Fusión de modelo 3D». | — |
+| [Fusión de modelo 3D](./15-model3d/model3dMerge/README.md) | Renderiza un modelo 3D y lo superpone sobre una imagen: posición, rotación, escala. | — |
+| [Forma 3D](./15-model3d/shape3d/README.md) | Crea un objeto 3D básico (cubo, plano, esfera, cilindro, cono, anillo): malla, transformación y un material por cara, ajustado en el sitio o conectado desde un nodo Material. | — |
+| [Deformación 3D](./15-model3d/deform3d/README.md) | Deforma un objeto 3D del grafo: viento de bandera, pliegue, torsión, onda, ruido o afilado. El viento, la onda, el ruido y la torsión se mueven solos en el tiempo, en un bucle sin costura. | — |
+| [Escena 3D](./15-model3d/scene3d/README.md) | La Fusión del 3D: reúne varios objetos 3D del grafo en uno solo. Cada objeto conserva sus materiales y su animación, y recibe en la lista su posición, rotación y escala. | — |
+| [Subdivisión 3D](./15-model3d/subdivide3d/README.md) | Corta las facetas de un objeto 3D del grafo y lo redondea si se sube el suavizado: más detalle para una deformación o un desplazamiento, aristas suavizadas. | — |
+| [Desplazamiento 3D](./15-model3d/displace3d/README.md) | Esculpe un objeto 3D del grafo con una imagen: cada punto de la malla sale o entra según la claridad de la textura en ese lugar. Una textura animada hace moverse el relieve. | — |
+| [Repetición 3D](./15-model3d/repeat3d/README.md) | Copia un objeto 3D del grafo en línea, en círculo o en cuadrícula: una escalera, una corona, un muro de cubos, sin recalcular la malla de cada copia. | — |
+| [Partículas 3D](./15-model3d/particles3d/README.md) | Siembra un objeto 3D del grafo en partículas: forma de emisión (punto, cuadrado, círculo, cubo, esfera o Camino 3D), impulso, gravedad, suelo, rotación, tamaño y color a lo largo de la vida. La animación se repite sin costura. | — |
+| [Camino 3D](./15-model3d/path3d/README.md) | Traza un camino en el espacio: puntos unidos en curva, abiertos o en bucle, o un camino predefinido (círculo, espiral, onda, nudo). Para conectar a las Partículas 3D y que lo sigan. | — |
+| [Cámara 3D](./15-model3d/camera3d/README.md) | Da su vista a un modelo 3D: colocación de la cámara (órbita, vista fija o libre), distancia, focal e iluminación. El modelo sale con esta vista, listo para fusionarse sobre una imagen. | — |
 
 ## Materiales
 
 | Módulo | Descripción | API |
 | --- | --- | --- |
-| [Material](./15-material/material/README.md) | Compone un material 3D: tipo de render (Estándar, sin iluminación, dibujo animado, matcap, teselación), superficie, una textura por mapa y efectos. El mismo material que en el editor 3D; para enlazar con un material del módulo «Modelo 3D». | — |
+| [Material](./16-material/material/README.md) | Compone un material 3D: tipo de render (Estándar, sin iluminación, dibujo animado, matcap, teselación), superficie, una textura por mapa y efectos. El mismo material que en el editor 3D; para enlazar con un material del módulo «Modelo 3D». | — |
